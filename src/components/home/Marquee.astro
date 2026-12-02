@@ -1,0 +1,31 @@
+---
+import home from '../../content/home.json';
+import { t, type Lang } from '../../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const items = home.marquee;
+---
+<section class="mq dark" data-nav="dark" aria-label={t(home.marqueeTitle, lang)}>
+  <div class="mq-head wrap"><span class="kicker">{t(home.marqueeTitle, lang)}</span></div>
+  <div class="track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="row">
+        {items.map((it, i) => <span class:list={['it-m', { o: i % 2 === 1 }]}>{it}<i class="sep"></i></span>)}
+      </div>
+    ))}
+  </div>
+  <p class="sr">{items.join(', ')}</p>
+</section>
+<style>
+  .mq { padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 70px); overflow: hidden; }
+  .mq-head { margin-bottom: 22px; }
+  .track { display: flex; width: max-content; animation: mq 60s linear infinite; }
+  .mq:hover .track { animation-play-state: paused; }
+  .row { display: flex; flex: none; }
+  .it-m { display: inline-flex; align-items: center; font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 7vw, 116px); line-height: 1; font-variation-settings: 'wdth' 70; letter-spacing: -.01em; white-space: nowrap; }
+  .it-m.o { color: transparent; -webkit-text-stroke: 1.2px var(--paper); }
+  .sep { width: .16em; height: .16em; border-radius: 50%; background: var(--paper); margin: 0 .42em; display: inline-block; flex: none; }
+  .row .it-m:nth-child(5n) .sep { background: var(--red); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+</style>

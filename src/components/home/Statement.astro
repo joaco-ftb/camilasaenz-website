@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import home from '../../content/home.json';
+import { t, type Lang } from '../../lib/i18n';
+import { rich } from '../../lib/rich';
+import { img } from '../../lib/img';
+const { lang } = Astro.props as { lang: Lang };
+---
+<section class="st paper sec" data-nav="light">
+  <div class="wrap">
+    <p class="statement" data-words set:html={rich(t(home.statement, lang))} />
+    <div class="row">
+      <figure class="ph rv-clip">
+        <Image src={img('portrait')} alt="Camila Sáenz" widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 40vw" class="bw cover" data-parallax="0.08" />
+      </figure>
+      <ul class="stats">
+        {home.stats.map((s, i) => (
+          <li class="rv" style={`--d:${i * 0.08}s`}>
+            <b data-count={s.value}>{s.value}</b>
+            <span>{t(s.label, lang)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .statement { font-size: clamp(30px, 4.6vw, 72px); line-height: 1.06; font-weight: 600; font-variation-settings: 'wdth' 88; letter-spacing: -.02em; margin: 0 0 clamp(60px, 8vw, 120px); max-width: 24ch; }
+  .statement :global(.wd) { color: var(--g2); transition: color .5s; }
+  .statement :global(.wd.lit) { color: var(--ink); }
+  .statement :global(em.it) { font-weight: 400; }
+  .row { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 6vw, 110px); align-items: end; }
+  .ph { margin: 0; aspect-ratio: 4/5; overflow: hidden; background: var(--g1); }
+  .ph :global(img) { transform: scale(1.12); }
+  .stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+  .stats li { padding: 26px 18px 30px 0; border-bottom: 1px solid var(--g2); }
+  .stats li:nth-child(odd) { border-right: 1px solid var(--g2); }
+  .stats li:nth-child(even) { padding-left: 22px; }
+  .stats b { display: block; font-size: clamp(64px, 8vw, 132px); line-height: .85; font-weight: 800; font-variation-settings: 'wdth' 70; letter-spacing: -.03em; }
+  .stats span { display: block; margin-top: 12px; font-size: 15px; color: var(--g4); max-width: 24ch; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } .ph { aspect-ratio: 4/5; } }
+</style>

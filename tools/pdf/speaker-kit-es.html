@@ -1,0 +1,139 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+ .cover { padding: 0; display: grid; grid-template-rows: 1fr auto; }
+ .cover img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; }
+ .cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.5), rgba(10,10,10,.05) 40%, rgba(10,10,10,.95)); }
+ .cover .top { position: relative; padding: 56px 64px 0; display: flex; justify-content: space-between; }
+ .cover .bottom { position: relative; padding: 0 56px 52px; }
+ .cover h1 { font-size: 168px; line-height: .8; font-variation-settings: 'wdth' 66; }
+ .cover .sub { display: flex; justify-content: space-between; align-items: end; margin-top: 26px; }
+ .cover .sub .it { font-size: 34px; }
+ .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+ .stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); margin-top: 30px; }
+ .stats div { padding: 16px 0 18px; border-bottom: 1px solid var(--g2); }
+ .stats b { font-size: 54px; font-weight: 800; font-variation-settings: 'wdth' 68; line-height: .85; display: block; }
+ .stats span { font-size: 11px; color: #4a4844; }
+ .bio p + p { margin-top: 12px; }
+ .quote { font-size: 30px; line-height: 1.12; margin-top: 30px; border-left: 2px solid var(--red); padding-left: 16px; }
+ .topics { list-style: none; border-top: 1px solid rgba(255,255,255,.25); }
+ .topics li { display: grid; grid-template-columns: 40px 1fr; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.25); }
+ .topics b { font-size: 25px; font-weight: 800; text-transform: uppercase; font-variation-settings: 'wdth' 76; line-height: .95; display: block; }
+ .topics p { font-size: 12px; opacity: .7; margin-top: 4px; }
+ .topics .mono { color: var(--red); padding-top: 6px; }
+ .fmt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 26px; }
+ .fmt div { border: 1px solid rgba(255,255,255,.3); padding: 10px; font-size: 12px; font-weight: 700; }
+ .fmt small { display: block; font-family: 'IBM Plex Mono'; font-weight: 400; font-size: 9px; opacity: .6; margin-top: 4px; }
+ .talks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 26px; }
+ .talks img { width: 100%; aspect-ratio: 16/10; }
+ .talks b { display: block; font-size: 13px; margin-top: 8px; line-height: 1.2; }
+ .talks .mono { font-size: 8.5px; opacity: .6; margin-top: 4px; display: block; }
+ .stages { columns: 2; column-gap: 30px; font-size: 11.5px; }
+ .stages div { break-inside: avoid; display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--g2); }
+ .stages span:last-child { color: var(--g); font-family: 'IBM Plex Mono'; font-size: 8.5px; text-transform: uppercase; white-space: nowrap; }
+ .grid3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 180px 180px; gap: 6px; margin-top: 26px; }
+ .grid3 img { width: 100%; height: 100%; } .grid3 img:first-child { grid-row: span 2; }
+ .rider { list-style: none; border-top: 1px solid var(--ink); }
+ .rider li { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--g2); font-size: 13px; }
+ .contact { margin-top: 40px; background: var(--ink); color: var(--paper); padding: 30px; display: grid; gap: 10px; }
+ .contact b { font-size: 26px; font-variation-settings: 'wdth' 85; }
+</style></head><body>
+
+<section class="pg dark cover">
+  <img src="../../src/assets/img/tedx-red.jpg" alt="">
+  <div class="shade"></div>
+  <div class="top mono"><span class="k">Speaker kit</span><span>camilasaenz.com</span></div>
+  <div class="bottom">
+    <h1>Camila<br>Sáenz<span class="dot"></span></h1>
+    <div class="sub"><span class="it">Emprendedora · inversionista · speaker</span><span class="mono">3× TEDx · ES / EN / 中文</span></div>
+  </div>
+</section>
+
+<section class="pg">
+  <span class="mono k">Bio</span>
+  <h2>Conoce a Camila</h2>
+  <div class="two">
+    <div class="bio">
+      <span class="mono" style="color:var(--g)">Bio corta · 60 palabras</span>
+      <p style="font-size:15px; margin-top:10px; font-weight:500">Camila Sáenz es una emprendedora, inversionista y speaker guatemalteca. Fundó TUTEEMI, una empresa de EdTech con base en Taiwán que ha conectado a más de 200 educadores de 50+ países con estudiantes, y Outliers, una comunidad de guatemaltecos con experiencia global que regresaron para construir. Tiene un PhD en Business Management y ha dado tres charlas TEDx.</p>
+      <div class="stats">
+        <div><b>3</b><span>Charlas TEDx</span></div><div style="padding-left:16px; border-left:1px solid var(--g2)"><b>20+</b><span>Universidades y escenarios</span></div>
+        <div><b>200+</b><span>Educadores en TUTEEMI</span></div><div style="padding-left:16px; border-left:1px solid var(--g2)"><b>60+</b><span>Países recorridos</span></div>
+      </div>
+      <p class="quote it">“Creo que los ecosistemas más fuertes se construyen alrededor de las personas, no solo de las empresas.”</p>
+    </div>
+    <div class="bio">
+      <span class="mono" style="color:var(--g)">Bio larga · 190 palabras</span>
+      <p style="margin-top:10px">Camila Sáenz es fundadora e investigadora. Construye empresas y comunidades entre Asia y Latinoamérica, enfocada en educación, liderazgo e impacto social.</p>
+      <p>Al terminar el colegio salió de Guatemala, tomó un año sabático, vivió seis meses en China y terminó estudiando en Taiwán con una beca. Ahí estudió Periodismo, trabajó como fotoperiodista en Kenia, Nepal y Tailandia, y publicó unDifferent, un fotolibro de 33 países que se agotó. Después hizo un MBA, estudió Global Marketing en Londres y completó un PhD en Business Management en la National Taipei University of Technology, con investigación sobre equidad de género en el liderazgo ejecutivo.</p>
+      <p>En 2019 fundó TUTEEMI, una empresa de EdTech que ha conectado a más de 200 educadores de 50+ países con estudiantes de 3 a 75 años. TUTEEMI pasó por AppWorks y 500 Global. En 2024 regresó a casa y fundó Outliers, una comunidad de guatemaltecos con experiencia global que volvieron para construir, invertir y generar cambio.</p>
+      <p>Con tres charlas TEDx, Camila ha hablado en Google, AWS y más de 20 universidades y escenarios en Asia, Europa y América, en español, inglés y mandarín.</p>
+    </div>
+  </div>
+  <div class="foot mono"><span>Camila Sáenz · Speaker kit</span><span>02</span></div>
+</section>
+
+<section class="pg dark">
+  <span class="mono k">Temas</span>
+  <h2>De qué hablo</h2>
+  <ol class="topics">
+    <li><span class="mono">01</span><div><b>Sé quien quieras ser</b><p>La comparación, el miedo a fallar y elegir en quién te conviertes. La más pedida para estudiantes y jóvenes profesionales.</p></div></li>
+    <li><span class="mono">02</span><div><b>De cero a uno</b><p>Cómo empezar una empresa antes de sentirte lista. Lecciones de TUTEEMI, Outliers y cinco negocios pequeños antes de ellas.</p></div></li>
+    <li><span class="mono">03</span><div><b>Mujeres que lideran</b><p>Mujeres en los negocios y en el liderazgo ejecutivo, desde su investigación de PhD y desde los espacios donde era la única mujer.</p></div></li>
+    <li><span class="mono">04</span><div><b>Habla con intención</b><p>Hablar en público y marca personal para founders, estudiantes y equipos. Práctico, con ejercicios.</p></div></li>
+    <li><span class="mono">05</span><div><b>La ventaja de ser outlier</b><p>Construir una carrera y una empresa entre culturas: Guatemala, Taiwán y de regreso.</p></div></li>
+    <li><span class="mono">06</span><div><b>Irse para crecer</b><p>Lo que 60+ países, muchos de ellos sola, le enseñaron sobre el miedo, la independencia y la felicidad.</p></div></li>
+  </ol>
+  <div class="fmt">
+    <div>Keynote<small>20–60 min</small></div><div>Taller<small>90 min – medio día</small></div><div>Panel / conversatorio<small>30–60 min</small></div><div>Moderadora / MC<small>Eventos</small></div><div>Virtual<small>Desde cualquier lugar</small></div>
+  </div>
+  <p class="mono" style="margin-top:20px; opacity:.6">Charlas en español e inglés · mandarín a solicitud</p>
+  <div class="foot mono"><span>Camila Sáenz · Speaker kit</span><span>03</span></div>
+</section>
+
+<section class="pg">
+  <span class="mono k">En el escenario</span>
+  <h2>TEDx y escenarios</h2>
+  <div class="talks">
+    <div><img src="../../src/assets/img/tedx-red.jpg" alt=""><b>Be Whoever You Want to Be</b><span class="mono">TEDxDominicanIntlSchool · 2022</span></div>
+    <div><img src="../../src/assets/img/yt-EQ7cmhzg4HA.jpg" alt=""><b>The Next Chapter</b><span class="mono">TEDxAS Taichung Youth</span></div>
+    <div><img src="../../src/assets/img/yt-kSiAai7lzI.jpg" alt=""><b>Happiness does not have a recipe. Or does it?</b><span class="mono">TEDxDominicanIntlSchool · 2021</span></div>
+  </div>
+  <div class="stages">
+    <div><span>Google</span><span>Hamburg</span></div><div><span>AWS · Amazon</span><span>Taipei</span></div>
+    <div><span>AWS × SoGal</span><span>Taipei</span></div><div><span>Universidad Francisco Marroquín</span><span>Guatemala</span></div>
+    <div><span>Hamburg School of Business Administration</span><span>Hamburg</span></div><div><span>2hearts community</span><span>Hamburg</span></div>
+    <div><span>Taiwan Startup Stadium</span><span>Taipei</span></div><div><span>Womany 女人迷</span><span>Taipei</span></div>
+    <div><span>JG University</span><span>India</span></div><div><span>ICFAI Business School</span><span>Mumbai</span></div>
+    <div><span>Ming Chuan University</span><span>Taiwan</span></div><div><span>National Chengchi University</span><span>Taipei</span></div>
+    <div><span>National Ilan University</span><span>Yilan</span></div><div><span>Tamkang University</span><span>New Taipei</span></div>
+    <div><span>National Taipei Univ. of Education</span><span>Taipei</span></div><div><span>AppWorks Demo Day</span><span>Taipei</span></div>
+    <div><span>Hult Prize at MCU</span><span>Taiwan</span></div><div><span>Dragon's Chamber</span><span>Taipei</span></div>
+  </div>
+  <div class="grid3">
+    <img src="../../src/assets/img/stage-talk.jpg" alt=""><img src="../../src/assets/img/stage-selfie.jpg" alt=""><img src="../../src/assets/img/tuteemiplus-stage.jpg" alt=""><img src="../../src/assets/img/stage-auditorium.jpg" alt=""><img src="../../src/assets/img/radio-taiwan.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Camila Sáenz · Speaker kit</span><span>04</span></div>
+</section>
+
+<section class="pg">
+  <span class="mono k">Logística</span>
+  <h2>Rider y reservas</h2>
+  <ul class="rider">
+    <li><span class="mono">Audio</span><span>Micrófono de solapa o diadema, de preferencia; de mano como respaldo.</span></li>
+    <li><span class="mono">Pantalla</span><span>Proyector o pantalla LED con HDMI, 16:9. Control para pasar slides. Monitor de apoyo si es posible.</span></li>
+    <li><span class="mono">Escenario</span><span>Agua en el escenario. Prueba de sonido de 15 minutos antes de abrir puertas.</span></li>
+    <li><span class="mono">Idiomas</span><span>Español o inglés. Mandarín a solicitud.</span></li>
+    <li><span class="mono">Viajes</span><span>Para eventos fuera de Guatemala: vuelos, hospedaje y transporte local, a acordar al reservar.</span></li>
+    <li><span class="mono">Grabación</span><span>Con gusto se puede grabar; por favor compartan el video después.</span></li>
+    <li><span class="mono">Fotos</span><span>Fotos en alta resolución en camilasaenz.com o a solicitud.</span></li>
+  </ul>
+  <div class="contact">
+    <span class="mono" style="opacity:.6">Reservas y prensa</span>
+    <b>hola@camilasaenz.com</b>
+    <span>WhatsApp +886 966 038 010 · camilasaenz.com/es/speaking</span>
+  </div>
+  <div class="foot mono"><span>Camila Sáenz · Speaker kit</span><span>05</span></div>
+</section>
+</body></html>

@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Podcast from '../components/Podcast.astro';
+import Arrow from '../components/Arrow.astro';
+import media from '../content/media.json';
+import ui from '../content/ui.json';
+import { t, type Lang } from '../lib/i18n';
+import { img } from '../lib/img';
+const { lang } = Astro.props as { lang: Lang };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+const yt = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+---
+<Base lang={lang} title={L('Podcasts & Press', 'Podcasts y prensa')} description={t(media.outliers.title, lang)}>
+  <PageHero kicker={L('Podcasts & Press', 'Podcasts y prensa')} title={L('Listen & watch.', 'Escucha y mira.')} text={L('My show with Outliers, the podcasts that had me as a guest in Spanish, English and Mandarin, and the press along the way.', 'Mi show con Outliers, los podcasts donde fui invitada en español, inglés y mandarín, y la prensa en el camino.')}>
+    <nav class="jump" aria-label={L('Jump to', 'Ir a')}>
+      <a href="#podcast" class="jb"><small class="mono">01</small>{t(media.jump.hosted, lang)}<Arrow dir="down" /></a>
+      <a href="#guest" class="jb"><small class="mono">02</small>{t(media.jump.guest, lang)}<Arrow dir="down" /></a>
+      <a href="#press" class="jb"><small class="mono">03</small>{t(media.jump.press, lang)}<Arrow dir="down" /></a>
+    </nav>
+  </PageHero>
+  <Podcast lang={lang} full />
+
+  <section class="guest paper sec" data-nav="light" id="guest">
+    <div class="wrap">
+      <div class="head-row">
+        <div><span class="kicker rv">{t(media.guest.kicker, lang)}</span><h2 class="d-xl rv" style="margin-top:18px">{t(media.guest.title, lang)}</h2></div>
+        <a class="link-u mono rv" href={media.guest.playlist} target="_blank" rel="noopener">Spotify playlist <Arrow dir="ne" /></a>
+      </div>
+      <ul class="eps">
+        {media.guest.episodes.map((e, i) => (
+          <li class="rv"><a href={e.url} target="_blank" rel="noopener" data-cursor={t(ui.common.listen, lang)}>
+            <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="show">{e.show}</span>
+            <span class="ttl">{e.title}</span>
+            <span class="tag">{e.lang}</span>
+            <span class="go"><Arrow dir="ne" /></span>
+          </a></li>
+        ))}
+      </ul>
+      <iframe class="sp rv" title="Spotify playlist" src={`https://open.spotify.com/embed/playlist/${media.guest.playlistId}?utm_source=generator&theme=0`} height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </section>
+
+  <section class="vids dark sec" data-nav="dark">
+    <div class="wrap">
+      <span class="kicker rv">{t(media.videos.kicker, lang)}</span>
+      <div class="vgrid">
+        {media.videos.items.map((v) => (
+          <button class="v rv bw-hover" data-video={yt(v.id)} data-cursor={t(ui.common.play, lang)}>
+            <span class="vimg"><Image src={img(v.poster)} alt="" widths={[480, 800]} sizes="(max-width: 860px) 92vw, 30vw" class="bw cover" /></span>
+            <span class="mono">{v.outlet}</span>
+            <b>{v.title}</b>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="press paper sec" data-nav="light" id="press">
+    <div class="wrap">
+      <h2 class="d-l rv">{t(media.press.kicker, lang)}</h2>
+      {media.press.items.filter((p) => p.featured).map((p) => (
+        <a class="feat-press rv bw-hover" href={p.url} target="_blank" rel="noopener" data-cursor={t(ui.common.read, lang)}>
+          {p.image && <span class="fp-img"><Image src={img(p.image)} alt="" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 50vw" class="bw cover" /></span>}
+          <span class="fp-txt"><small class="mono">{p.outlet} · {p.lang}</small><b>{p.title}</b><span class="mono go">{t(ui.common.read, lang)} ↗</span></span>
+        </a>
+      ))}
+      <ul class="pl">
+        {media.press.items.filter((p) => !p.featured).map((p) => <li class="rv"><a href={p.url} target="_blank" rel="noopener"><span>{p.outlet}</span><span class="tag">{p.lang}</span><Arrow dir="ne" /></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .jb { display: inline-flex; align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,.35); padding: 14px 18px; font-weight: 600; font-size: 15px; transition: background-color .3s, color .3s, border-color .3s; }
+  .jb small { opacity: .5; font-size: 10.5px; }
+  .jb :global(svg) { width: 13px; transition: transform .4s var(--ease-out); }
+  .jb:hover { background: var(--paper); color: var(--black); border-color: var(--paper); }
+  .jb:hover :global(svg) { transform: translateY(3px); }
+  #guest, #press, :global(#podcast) { scroll-margin-top: 40px; }
+  .feat-press { display: grid; grid-template-columns: 1.1fr 1fr; margin-top: 30px; background: var(--black); color: var(--paper); overflow: hidden; }
+  .fp-img { aspect-ratio: 3/2; overflow: hidden; display: block; }
+  .fp-txt { padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+  .fp-txt small { opacity: .6; font-size: 11px; }
+  .fp-txt b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.12; }
+  .fp-txt .go { font-size: 11px; opacity: .8; }
+  .eps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .eps a { display: grid; grid-template-columns: 50px 1.1fr 2fr 60px 40px; gap: 18px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--g2); transition: padding .4s var(--ease-out), background-color .4s, color .4s; }
+  .eps a:hover { background: var(--black); color: var(--paper); padding-left: 16px; padding-right: 16px; }
+  .eps .n { opacity: .5; }
+  .eps .show { font-weight: 800; text-transform: uppercase; font-variation-settings: 'wdth' 80; font-size: clamp(18px, 1.6vw, 24px); line-height: 1; }
+  .eps .ttl { color: inherit; opacity: .75; }
+  .eps .go :global(svg) { width: 16px; }
+  .sp { width: 100%; border: 0; border-radius: 12px; margin-top: 50px; }
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+  .v { text-align: left; display: grid; gap: 12px; }
+  .vimg { aspect-ratio: 16/9; overflow: hidden; display: block; }
+  .v .mono { opacity: .55; font-size: 11px; }
+  .v b { font-size: 20px; line-height: 1.2; font-weight: 600; }
+  .pl { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .pl a { display: flex; align-items: center; gap: 12px; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--g2); font-size: 17px; font-weight: 500; }
+  .pl a span:first-child { flex: 1; }
+  .pl a :global(svg) { width: 14px; transition: transform .4s var(--ease-out); }
+  .pl a:hover :global(svg) { transform: translate(3px, -3px); }
+  @media (max-width: 860px) {
+    .eps a { grid-template-columns: 34px 1fr 40px; } .eps .ttl { grid-column: 2; } .eps .go { display: none; } .eps .tag { grid-row: 1; grid-column: 3; }
+    .vgrid, .pl, .feat-press { grid-template-columns: 1fr; }
+    .jb { width: 100%; justify-content: space-between; }
+  }
+</style>

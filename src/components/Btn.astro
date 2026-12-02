@@ -1,0 +1,6 @@
+---
+import Arrow from './Arrow.astro';
+const { href, variant = '', type, attrs = {}, class: cls = '' } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={`btn ${variant} ${cls}`} href={href} type={!href ? (type || 'button') : undefined} {...attrs}><span><slot /></span><i><Arrow /></i></Tag>

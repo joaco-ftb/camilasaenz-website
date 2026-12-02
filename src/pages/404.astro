@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+---
+<Base lang="en" title="Not found" noindex>
+  <section class="dark" data-nav="dark" style="min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px">
+    <div style="display:grid;gap:28px;justify-items:center">
+      <span class="kicker">404</span>
+      <h1 class="d-xl">You found<br/><span class="it">an outlier</span><span class="dot"></span></h1>
+      <p class="lead" style="opacity:.7">This page doesn't exist (yet).</p>
+      <Btn href="/" variant="light">Back home</Btn>
+    </div>
+  </section>
+</Base>

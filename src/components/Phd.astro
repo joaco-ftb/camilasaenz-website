@@ -1,0 +1,42 @@
+---
+import about from '../content/about.json';
+import { t, type Lang } from '../lib/i18n';
+const { lang, heading = true } = Astro.props as { lang: Lang; heading?: boolean };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+const p = about.phd;
+---
+<section class="phd paper sec" data-nav="light" id="phd">
+  <div class:list={['wrap', { two: heading }]}>
+    {heading && (
+      <div>
+        <span class="kicker rv">{t(p.kicker, lang)}</span>
+        <h2 class="d-xl rv" style="margin-top:18px">{t(p.title, lang)}</h2>
+        <p class="lead rv" style="margin-top:22px">{t(p.text, lang)}</p>
+      </div>
+    )}
+    <ol class="papers">
+      {p.papers.map((x, i) => (
+        <li class="rv" style={`--d:${i * 0.08}s`}>
+          <a href={x.url} target="_blank" rel="noopener" data-cursor={L('Read', 'Leer')}>
+            <span class="mono">0{i + 1} · {x.journal} · {x.year}</span>
+            <b>{x.title}</b>
+            <span class="au">{x.authors}</span>
+            <span class="mono go">{L('Read the paper', 'Leer el paper')} ↗</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .two { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(36px, 6vw, 110px); align-items: start; }
+  .papers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .papers a { display: grid; gap: 10px; padding: 26px 0 28px; border-bottom: 1px solid var(--g2); transition: padding .4s var(--ease-out), background-color .4s, color .4s; }
+  .papers a:hover { background: var(--black); color: var(--paper); padding-left: 20px; padding-right: 20px; }
+  .papers .mono { opacity: .6; font-size: 11px; }
+  .papers b { font-size: clamp(22px, 2vw, 30px); line-height: 1.15; font-weight: 700; font-variation-settings: 'wdth' 88; }
+  .papers .au { font-size: 14px; opacity: .65; }
+  .papers .go { opacity: .9; }
+  #phd { scroll-margin-top: 40px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

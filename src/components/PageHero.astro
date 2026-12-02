@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/img';
+const { kicker, title, text, image, alt = '', dark = true } = Astro.props as { kicker: string; title: string; text?: string; image?: string; alt?: string; dark?: boolean };
+const t = title.replace(/\.$/, '');
+const hasDot = title.trim().endsWith('.');
+---
+<section class:list={['ph-hero', dark ? 'dark' : 'paper', { 'with-img': !!image }]} data-nav={dark ? 'dark' : 'light'}>
+  <div class="wrap ph-in">
+    <div class="txt">
+      <span class="kicker rv">{kicker}</span>
+      <h1 class="d-xl"><span class="line-mask rv"><span>{t}{hasDot && <span class="dot"></span>}</span></span></h1>
+      {text && <p class="lead rv" style="--d:.15s">{text}</p>}
+      <div class="rv extra" style="--d:.22s"><slot /></div>
+    </div>
+    {image && (
+      <figure class="pic rv-clip" style="--d:.1s">
+        <Image src={img(image)} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 38vw" class="bw cover" loading="eager" />
+      </figure>
+    )}
+  </div>
+</section>
+<style>
+  .ph-hero { padding: calc(var(--nav-h) + clamp(60px, 9vw, 130px)) 0 clamp(60px, 8vw, 110px); }
+  .ph-in { display: grid; grid-template-columns: 1fr; gap: clamp(30px, 5vw, 80px); align-items: end; }
+  .with-img .ph-in { grid-template-columns: 7fr 5fr; }
+  .txt { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+  .txt h1 { margin: 0; line-height: .93; }
+  .lead { max-width: 40ch; margin: 0; opacity: .85; }
+  .extra:empty { display: none; }
+  .pic { margin: 0; aspect-ratio: 4/5; overflow: hidden; }
+  @media (max-width: 860px) { .with-img .ph-in { grid-template-columns: 1fr; } .pic { aspect-ratio: 5/4; } }
+</style>

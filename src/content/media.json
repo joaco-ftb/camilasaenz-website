@@ -1,0 +1,294 @@
+{
+  "outliers": {
+    "kicker": {
+      "en": "The Outliers Podcast",
+      "es": "The Outliers Podcast"
+    },
+    "title": {
+      "en": "Conversations with people who left, grew and came back to build.",
+      "es": "Conversaciones con gente que se fue, creció y regresó a construir."
+    },
+    "text": {
+      "en": "From Outliers, the community I founded in Guatemala: founders, investors and creatives on what it takes to make change at home.",
+      "es": "Desde Outliers, la comunidad que fundé en Guatemala: founders, inversionistas y creativos sobre lo que se necesita para generar cambio en casa."
+    },
+    "channelId": "UC7Fr6Pq1YA31BnB9uO5SxQA",
+    "channelUrl": "https://www.youtube.com/@OutliersGuatemala",
+    "cta": {
+      "en": "Watch on YouTube",
+      "es": "Ver en YouTube"
+    },
+    "fallbackEpisodes": [
+      {
+        "id": "GY6Gk9dl_4k",
+        "title": "Lucia Anleu x Outliers — ¿Y si empezamos a generar impacto positivo desde donde estemos?"
+      },
+      {
+        "id": "mVNUJOOJxyE",
+        "title": "Sara de Edward x Outliers — ¿Y si lo mejor de Guatemala se quedara en Guatemala?"
+      },
+      {
+        "id": "XJi_MajXgUc",
+        "title": "Michelle Cohn x Outliers — ¿Y si dejaras de escuchar las dudas?"
+      },
+      {
+        "id": "-Pq5IA40kUk",
+        "title": "Alexis Canahui x Outliers — ¿Y si emprendemos en Guatemala desde cero?"
+      },
+      {
+        "id": "LmnBqYb9Ue0",
+        "title": "Ricardo Santizo x Outliers — ¿Y si Guatemala tuviera más oportunidades de las que imaginamos?"
+      },
+      {
+        "id": "_QhrRLH9-MI",
+        "title": "Gaby Rivera x Outliers — ¿Llegar a la meta y decidir empezar una nueva misión?"
+      }
+    ]
+  },
+  "guest": {
+    "kicker": {
+      "en": "As a guest",
+      "es": "Como invitada"
+    },
+    "title": {
+      "en": "Podcasts in three languages",
+      "es": "Podcasts en tres idiomas"
+    },
+    "playlist": "https://open.spotify.com/playlist/4Xdb2X1hBB8UcBNAXYztxc",
+    "playlistId": "4Xdb2X1hBB8UcBNAXYztxc",
+    "episodes": [
+      {
+        "show": "Fundadores Podcast",
+        "title": "Tuteemi y Outliers",
+        "lang": "ES",
+        "url": "https://open.spotify.com/episode/74XQRR3DUKi74lK58fIFIW"
+      },
+      {
+        "show": "2hearts Podcast",
+        "title": "From Suitcases to Startups with Camila Sáenz",
+        "lang": "EN",
+        "url": "https://open.spotify.com/episode/7H9qQJGtzorUSZIBU4iweS"
+      },
+      {
+        "show": "Conversaciones con mujeres",
+        "title": "Fotógrafa viajera, PhD y emprendedora guatemalteca en Taiwán",
+        "lang": "ES",
+        "url": "https://open.spotify.com/episode/1rOPiUglT0MtFfJSlB9ZR2"
+      },
+      {
+        "show": "MBPodcast",
+        "title": "Camila Sáenz de Tuteemi / PhD Taiwan · Spark",
+        "lang": "ES",
+        "url": "https://open.spotify.com/episode/0CnoQwUJlp6bAF0TDrvedK"
+      },
+      {
+        "show": "GRL PWR TALKS",
+        "title": "From foreign student in Taiwan to global citizen",
+        "lang": "EN",
+        "url": "https://open.spotify.com/episode/4Tezz4mhnJh0U08mMJ8OnS"
+      },
+      {
+        "show": "Esta pareja 台瓜夫妻",
+        "title": "Entrevista a Camila Sáenz, fundadora de Tuteemi en Taiwán",
+        "lang": "ES",
+        "url": "https://open.spotify.com/episode/2FsFTOz1E0KKwocWmK1ukB"
+      },
+      {
+        "show": "CEO Class",
+        "title": "Bringing better education to the world",
+        "lang": "EN",
+        "url": "https://open.spotify.com/episode/6FbyxhDhfx9TS8vl60GsRC"
+      },
+      {
+        "show": "世界咖啡館",
+        "title": "Friday Happy Hour in Formosa · TUTEEMI Founder",
+        "lang": "中文",
+        "url": "https://open.spotify.com/episode/7LLbleyEWpfQjTa0DDG0lB"
+      }
+    ]
+  },
+  "videos": {
+    "kicker": {
+      "en": "On screen",
+      "es": "En pantalla"
+    },
+    "items": [
+      {
+        "title": "Let's meet Camila Saenz, a Guatemalan ed tech entrepreneur",
+        "outlet": "Formosa English News",
+        "id": "jeXRJ9CdW4U",
+        "poster": "yt-jeXRJ9CdW4U"
+      },
+      {
+        "title": "Camila Sáenz de Tuteemi & PhD Student Taiwan",
+        "outlet": "MBPodcast Spark",
+        "id": "fa0PymqTBSI",
+        "poster": "yt-fa0PymqTBSI"
+      },
+      {
+        "title": "Cómo una guatemalteca de 23 años recorrió 33 países sola",
+        "outlet": "Rebelle",
+        "id": "-Ka7HzhgGNQ",
+        "poster": "yt-Ka7HzhgGNQ"
+      }
+    ]
+  },
+  "press": {
+    "kicker": {
+      "en": "Press",
+      "es": "Prensa"
+    },
+    "items": [
+      {
+        "outlet": "Recurrente · Recibido",
+        "title": "La guatemalteca que viajó por 60 países, regresó, y construyó la comunidad que no encontró",
+        "lang": "ES",
+        "url": "https://www.recurrente.com/recibido/ya-lo-estan-haciendo/camila-saenz-outliers",
+        "featured": true,
+        "image": "press-recurrente"
+      },
+      {
+        "outlet": "Taiwan News",
+        "lang": "EN",
+        "url": "https://www.taiwannews.com.tw/en/news/4557000",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Talent Taiwan · Gold Card Voices",
+        "lang": "EN",
+        "url": "https://talenttaiwan.substack.com/p/gold-card-voices-from-18-year-old",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Meet Global · Business Next",
+        "lang": "EN",
+        "url": "https://meet-global.bnext.com.tw/topic/view/25/article/view/47532",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Rebelle Radio",
+        "lang": "EN",
+        "url": "https://www.rebellewomen.com/rebelleradio/2018/8/8/9/camila-saenz",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Fichet Taiwan",
+        "lang": "EN",
+        "url": "https://www.fichet.org.tw/en/featured_student/taiwan-an-ongoing-adventure-2/",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "RedRoom Taipei",
+        "lang": "EN",
+        "url": "https://redroomtaipei.com/16072-2/",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Prensa Libre",
+        "lang": "ES",
+        "url": "https://www.pressreader.com/guatemala/prensa-libre/20180909/282256666385633",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "LOOK Magazine",
+        "lang": "ES",
+        "url": "https://issuu.com/lookmag/docs/lm_octu/62",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Radio Taiwán Internacional",
+        "lang": "ES",
+        "url": "https://es-wp.rti.org.tw/archivo/743328",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Brújula · El miedo al cambio",
+        "lang": "ES",
+        "url": "https://brujula.com.gt/el-miedo-al-cambio/",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "MB · Mujer",
+        "lang": "ES",
+        "url": "https://mb.gt/mujer/camila-saenz-de-tuteemi-phd-taiwan-mbpodcast-spark/",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "Womany 女人迷",
+        "lang": "中文",
+        "url": "https://womany.net/read/article/28113",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "經濟日報 · UDN",
+        "lang": "中文",
+        "url": "https://money.udn.com/money/story/5723/7135780",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "104 Giver",
+        "lang": "中文",
+        "url": "https://blog.104.com.tw/foreign-workers-in-taiwan/",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "NCCU · unDifferent",
+        "lang": "中文",
+        "url": "https://unews.nccu.edu.tw/unews/camila-saenz-%E6%94%9D%E5%BD%B1%E5%B1%95-undifferent/",
+        "title": "",
+        "featured": false,
+        "image": ""
+      },
+      {
+        "outlet": "AppWorks Demo Day 2020",
+        "lang": "EN",
+        "url": "https://appworks.tw/demo-day-2020/",
+        "title": "",
+        "featured": false,
+        "image": ""
+      }
+    ]
+  },
+  "jump": {
+    "hosted": {
+      "en": "Podcast hosted by me",
+      "es": "Mi podcast"
+    },
+    "guest": {
+      "en": "Podcasts with me as a guest",
+      "es": "Podcasts como invitada"
+    },
+    "press": {
+      "en": "Press",
+      "es": "Prensa"
+    }
+  }
+}

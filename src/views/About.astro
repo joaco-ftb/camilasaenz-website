@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Btn from '../components/Btn.astro';
+import Phd from '../components/Phd.astro';
+import about from '../content/about.json';
+import settings from '../content/settings.json';
+import { t, path, type Lang } from '../lib/i18n';
+import { img } from '../lib/img';
+const { lang } = Astro.props as { lang: Lang };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+const story = t(about.story, lang) as string[];
+---
+<Base lang={lang} title={L('About', 'Sobre mí')} description={t(about.intro.text, lang)}>
+  <PageHero kicker={t(about.intro.kicker, lang)} title={t(about.intro.title, lang)} text={t(about.intro.text, lang)} image="portrait" alt="Camila Sáenz" />
+
+  <section class="story paper sec" data-nav="light">
+    <div class="wrap two">
+      <div class="side">
+        <figure class="rv-clip"><Image src={img('graduation')} alt={L('Camila at her graduation in Taiwan', 'Camila en su graduación en Taiwán')} widths={[400, 720]} sizes="(max-width: 860px) 60vw, 26vw" class="bw cover" /></figure>
+        <figure class="rv-clip" style="--d:.1s"><Image src={img('kenya')} alt={L('Camila in Kenya', 'Camila en Kenia')} widths={[400, 900]} sizes="(max-width: 860px) 80vw, 26vw" class="bw cover" /></figure>
+      </div>
+      <div class="txt">
+        {story.map((p, i) => <p class:list={['rv', { first: i === 0, last: i === story.length - 1 }]}>{p}</p>)}
+        <div class="rv btns"><Btn href={path('/pick-my-brain', lang)}>{L('Pick my brain', 'Pick my brain')}</Btn><Btn href={path('/speaking', lang)} variant="ghost">{L('Book me to speak', 'Invítame a hablar')}</Btn></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl dark sec" data-nav="dark">
+    <div class="wrap">
+      <h2 class="d-xl rv">{t(about.timelineTitle, lang)}</h2>
+      <ol class="years">
+        {about.timeline.map((y, i) => (
+          <li class="rv" style={`--d:${(i % 3) * 0.05}s`}><b>{y.year}</b><span>{t(y.text, lang)}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Phd lang={lang} />
+
+  <section class="facts stone sec" data-nav="light">
+    <div class="wrap two">
+      <div>
+        <h2 class="d-l rv">{t(about.factsTitle, lang)}</h2>
+        <dl class="fl">
+          {about.facts.map((f) => <div class="rv"><dt class="mono">{t(f.label, lang)}</dt><dd>{t(f.value, lang)}</dd></div>)}
+        </dl>
+      </div>
+      <div class="cos">
+        <span class="kicker rv">{L('Companies I founded', 'Empresas que fundé')}</span>
+        {settings.companies.map((c) => (
+          <a class="co rv" href={c.url} target="_blank" rel="noopener"><img src={c.logo} alt={c.name} loading="lazy" /><span class="mono">{c.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</span></a>
+        ))}
+        <figure class="rv-clip book"><Image src={img('undifferent-book')} alt="unDifferent photobook" widths={[480, 900]} sizes="(max-width: 860px) 92vw, 40vw" class="bw cover" /><figcaption class="mono">unDifferent · {L('photobook, sold out', 'fotolibro, agotado')}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(36px, 6vw, 110px); align-items: start; }
+  .side { display: grid; gap: 16px; position: sticky; top: calc(var(--nav-h) + 30px); }
+  .side figure { margin: 0; overflow: hidden; }
+  .side figure:first-child { aspect-ratio: 3/4; width: 70%; }
+  .side figure:last-child { aspect-ratio: 3/2; width: 100%; }
+  .txt p { font-size: clamp(19px, 1.5vw, 23px); line-height: 1.55; margin: 0 0 1.1em; max-width: 36ch; font-variation-settings: 'wdth' 96; }
+  .txt p.first { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.25; font-weight: 600; font-variation-settings: 'wdth' 88; }
+  .txt p.last { font-family: var(--serif); font-style: italic; font-size: clamp(28px, 2.8vw, 42px); line-height: 1.15; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .years { list-style: none; margin: 50px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.2); }
+  .years li { padding: 26px 24px 30px 0; border-bottom: 1px solid rgba(255,255,255,.2); display: grid; gap: 10px; }
+  .years b { font-size: clamp(48px, 5vw, 84px); line-height: .85; font-weight: 800; font-variation-settings: 'wdth' 70; }
+  .years li:last-child b { color: var(--red); }
+  .years span { color: rgba(245,243,239,.7); max-width: 30ch; }
+  .fl { margin: 30px 0 0; border-top: 1px solid var(--ink); }
+  .fl div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--g2); }
+  .fl dt { opacity: .55; padding-top: 4px; } .fl dd { margin: 0; font-size: 17px; }
+  .cos { display: grid; gap: 14px; }
+  .co { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--black); padding: 22px 24px; color: var(--paper); transition: transform .4s var(--ease-out); }
+  .co:hover { transform: translateX(6px); }
+  .co img { width: 180px; height: 58px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(1.6); }
+  .papers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .papers a { display: grid; gap: 10px; padding: 26px 0 28px; border-bottom: 1px solid var(--g2); transition: padding .4s var(--ease-out), background-color .4s, color .4s; }
+  .papers a:hover { background: var(--black); color: var(--paper); padding-left: 20px; padding-right: 20px; }
+  .papers .mono { opacity: .6; font-size: 11px; }
+  .papers b { font-size: clamp(22px, 2vw, 30px); line-height: 1.15; font-weight: 700; font-variation-settings: 'wdth' 88; }
+  .papers .au { font-size: 14px; opacity: .65; }
+  .papers .go { opacity: .9; }
+  #phd { scroll-margin-top: 40px; }
+  .co .mono { font-size: 11px; opacity: .6; }
+  .book { margin: 16px 0 0; aspect-ratio: 4/3; overflow: hidden; position: relative; }
+  .book figcaption { position: absolute; left: 14px; bottom: 12px; z-index: 3; color: #fff; font-size: 11px; mix-blend-mode: difference; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .side { position: relative; top: auto; grid-template-columns: 1fr 1.4fr; align-items: end; } .side figure:first-child { width: 100%; } .years { grid-template-columns: 1fr 1fr; } }
+</style>

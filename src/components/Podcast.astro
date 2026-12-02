@@ -1,0 +1,98 @@
+---
+import media from '../content/media.json';
+import home from '../content/home.json';
+import ui from '../content/ui.json';
+import { t, path, type Lang } from '../lib/i18n';
+import { getOutliersEpisodes } from '../lib/outliers';
+import Btn from './Btn.astro';
+const { lang, full = false } = Astro.props as { lang: Lang; full?: boolean };
+const eps = await getOutliersEpisodes(full ? 9 : 4);
+const [first, ...rest] = eps;
+const o = media.outliers;
+const thumb = (id: string, q = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+const yt = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+const split = (s: string) => { const m = s.split(/ x Outliers\s*[—–-]?\s*/i); return m.length > 1 ? { who: m[0], what: m[1] || 'Outliers' } : { who: '', what: s }; };
+---
+<section class="pod dark sec" data-nav="dark" id="podcast" data-live-eps={full ? 9 : 4}>
+  <div class="wrap">
+    <div class="grid">
+      <div class="intro">
+        <span class="kicker rv">{full ? t(o.kicker, lang) : t(home.podcastKicker, lang)}</span>
+        <h2 class="pod-title rv" style="--d:.06s"><span>The</span><span>Outliers</span><span class="it">Podcast</span></h2>
+        <p class="body-l rv" style="--d:.12s">{t(o.title, lang)}</p>
+        <p class="sub rv" style="--d:.16s">{t(o.text, lang)}</p>
+        <div class="rv" style="--d:.2s"><Btn href={o.channelUrl} variant="light" attrs={{ target: '_blank', rel: 'noopener' }}>{t(o.cta, lang)}</Btn></div>
+      </div>
+      <div class="eps">
+        {first && (
+          <button class="feat bw-hover rv" data-video={yt(first.id)} data-cursor={t(ui.common.play, lang)}>
+            <span class="fimg"><img src={thumb(first.id, 'maxresdefault')} onerror={`this.src='${thumb(first.id)}'`} alt="" loading="lazy" class="bw cover" /></span>
+            <span class="badge mono">New</span>
+            <span class="ftxt"><small class="mono">{split(first.title).who || 'Outliers'}</small><b>{split(first.title).what}</b></span>
+          </button>
+        )}
+        <div class="list">
+          {rest.map((e, i) => (
+            <button class="ep bw-hover rv" style={`--d:${i * 0.05}s`} data-video={yt(e.id)}>
+              <span class="eimg"><img src={thumb(e.id)} alt="" loading="lazy" class="bw cover" /></span>
+              <span class="etxt"><small class="mono">{split(e.title).who || 'Outliers'}</small><b>{split(e.title).what}</b></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Trae los episodios más nuevos (sin shorts) desde /api/outliers. Si falla, se queda la lista del build.
+  const sec = document.querySelector('[data-live-eps]') as HTMLElement | null;
+  if (sec) {
+    const n = Number(sec.dataset.liveEps || 4);
+    fetch('/api/outliers').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const eps = d && d.episodes ? d.episodes.slice(0, n) : [];
+      if (eps.length < 3) return;
+      const split = (s: string) => { const m = s.split(/ x Outliers\s*[—–-]?\s*/i); return m.length > 1 ? { who: m[0], what: m[1] || 'Outliers' } : { who: 'Outliers', what: s }; };
+      const yt = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+      const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+      const feat = sec.querySelector('.feat') as HTMLElement | null;
+      if (feat) {
+        const f = eps[0]; const s = split(f.title);
+        feat.dataset.video = yt(f.id);
+        const im = feat.querySelector('img') as HTMLImageElement;
+        im.onerror = () => { im.onerror = null; im.src = `https://i.ytimg.com/vi/${f.id}/hqdefault.jpg`; };
+        im.src = `https://i.ytimg.com/vi/${f.id}/maxresdefault.jpg`;
+        feat.querySelector('.ftxt small')!.textContent = s.who; feat.querySelector('.ftxt b')!.textContent = s.what;
+      }
+      const list = sec.querySelector('.list');
+      const cid = list ? list.getAttributeNames().find((a) => a.startsWith('data-astro-cid')) : undefined;
+      if (list) list.innerHTML = eps.slice(1).map((e: any) => {
+        const s = split(e.title);
+        return `<button class="ep in" data-video="${yt(e.id)}"><span class="eimg"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt="" loading="lazy" class="bw cover"></span><span class="etxt"><small class="mono">${esc(s.who)}</small><b>${esc(s.what)}</b></span></button>`;
+      }).join('');
+      if (list && cid) list.querySelectorAll('*').forEach((el) => el.setAttribute(cid, ''));
+    }).catch(() => {});
+  }
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(36px, 6vw, 100px); align-items: start; }
+  .intro { position: sticky; top: calc(var(--nav-h) + 30px); display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .pod-title { margin: 0; font-weight: 800; text-transform: uppercase; font-variation-settings: 'wdth' 66; font-size: clamp(64px, 9vw, 150px); line-height: .82; letter-spacing: -.02em; display: flex; flex-direction: column; }
+  .pod-title .it { text-transform: none; font-weight: 400; font-size: .78em; letter-spacing: -.03em; line-height: .95; }
+  .intro .body-l { margin: 0; max-width: 30ch; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; }
+  .sub { margin: 0; color: rgba(245,243,239,.6); max-width: 40ch; }
+  .eps { display: grid; gap: 22px; }
+  .feat { position: relative; display: block; width: 100%; aspect-ratio: 16/10; overflow: hidden; text-align: left; }
+  .fimg { position: absolute; inset: 0; }
+  .feat::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.85)); }
+  .badge { position: absolute; top: 18px; left: 18px; z-index: 2; background: var(--red); color: #fff; padding: 5px 9px 4px; font-size: 11px; }
+  .ftxt { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 2; display: grid; gap: 8px; }
+  .ftxt b { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.05; font-weight: 700; font-variation-settings: 'wdth' 85; }
+  .ftxt small, .etxt small { opacity: .6; font-size: 11px; }
+  .list { display: grid; }
+  .ep { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; text-align: left; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .eimg { aspect-ratio: 16/9; overflow: hidden; display: block; }
+  .etxt { display: grid; gap: 6px; }
+  .etxt b { font-size: 17px; line-height: 1.25; font-weight: 600; transition: opacity .3s; }
+  .ep:hover .etxt b { opacity: .7; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .intro { position: relative; top: auto; } .ep { grid-template-columns: 110px 1fr; } }
+</style>

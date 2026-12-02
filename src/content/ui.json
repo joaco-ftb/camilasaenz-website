@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "consulting": {
+      "en": "Pick my brain",
+      "es": "Pick my brain"
+    },
+    "speaking": {
+      "en": "Speaking",
+      "es": "Charlas"
+    },
+    "podcast": {
+      "en": "Podcasts & Press",
+      "es": "Podcasts y prensa"
+    },
+    "journal": {
+      "en": "Journal",
+      "es": "Blog"
+    },
+    "about": {
+      "en": "About",
+      "es": "Sobre mí"
+    },
+    "cta": {
+      "en": "Book a session",
+      "es": "Reserva una sesión"
+    },
+    "menu": {
+      "en": "Menu",
+      "es": "Menú"
+    },
+    "close": {
+      "en": "Close",
+      "es": "Cerrar"
+    },
+    "phd": {
+      "en": "PhD",
+      "es": "PhD"
+    }
+  },
+  "footer": {
+    "big": {
+      "en": "Let's build something.",
+      "es": "Construyamos algo."
+    },
+    "write": {
+      "en": "Write me",
+      "es": "Escríbeme"
+    },
+    "follow": {
+      "en": "Follow",
+      "es": "Sígueme"
+    },
+    "companies": {
+      "en": "Companies I've built",
+      "es": "Empresas que fundé"
+    },
+    "rights": {
+      "en": "All rights reserved.",
+      "es": "Todos los derechos reservados."
+    }
+  },
+  "common": {
+    "watch": {
+      "en": "Watch",
+      "es": "Ver"
+    },
+    "listen": {
+      "en": "Listen",
+      "es": "Escuchar"
+    },
+    "read": {
+      "en": "Read",
+      "es": "Leer"
+    },
+    "readMore": {
+      "en": "Read more",
+      "es": "Leer más"
+    },
+    "allPosts": {
+      "en": "All posts",
+      "es": "Todos los posts"
+    },
+    "minRead": {
+      "en": "min read",
+      "es": "min de lectura"
+    },
+    "back": {
+      "en": "Back",
+      "es": "Volver"
+    },
+    "play": {
+      "en": "Play",
+      "es": "Play"
+    },
+    "skip": {
+      "en": "Skip to content",
+      "es": "Ir al contenido"
+    }
+  }
+}

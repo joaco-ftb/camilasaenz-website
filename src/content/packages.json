@@ -1,0 +1,268 @@
+{
+  "currency": "USD",
+  "intro": {
+    "kicker": {
+      "en": "1:1 sessions · Online · English / Español",
+      "es": "Sesiones 1:1 · Online · English / Español"
+    },
+    "title": {
+      "en": "Pick my brain.",
+      "es": "Pick my brain."
+    },
+    "text": {
+      "en": "You bring the idea (or the mess). I bring years of building companies on two continents, a PhD in Business and zero sugar-coating. We meet on Google Meet, in English or Spanish.",
+      "es": "Tú traes la idea (o el caos). Yo traigo años construyendo empresas en dos continentes, un PhD en Business y cero rodeos. Nos vemos por Google Meet, en inglés o español."
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "en": "Choose a session",
+        "es": "Elige una sesión"
+      },
+      "text": {
+        "en": "Pick the format that fits where you are.",
+        "es": "Escoge el formato que va con tu momento."
+      }
+    },
+    {
+      "title": {
+        "en": "Pick a time",
+        "es": "Elige tu horario"
+      },
+      "text": {
+        "en": "Choose a day and time from my calendar.",
+        "es": "Escoge día y hora en mi calendario."
+      }
+    },
+    {
+      "title": {
+        "en": "Pay securely",
+        "es": "Paga seguro"
+      },
+      "text": {
+        "en": "Card payment in USD via Recurrente.",
+        "es": "Pago con tarjeta en USD vía Recurrente."
+      }
+    },
+    {
+      "title": {
+        "en": "Meet me online",
+        "es": "Nos vemos online"
+      },
+      "text": {
+        "en": "Google Meet link in your inbox.",
+        "es": "El link de Google Meet llega a tu correo."
+      }
+    }
+  ],
+  "question": {
+    "en": "Before we meet, I'll ask you one thing: how long have you had this idea in your mind and done nothing about it?",
+    "es": "Antes de vernos te voy a preguntar una sola cosa: ¿hace cuánto tienes esta idea en la cabeza y no has hecho nada al respecto?"
+  },
+  "items": [
+    {
+      "id": "pick-my-brain",
+      "anchor": "",
+      "featured": true,
+      "name": {
+        "en": "Pick my brain",
+        "es": "Pick my brain"
+      },
+      "duration": {
+        "en": "60 min",
+        "es": "60 min"
+      },
+      "price": 150,
+      "for": {
+        "en": "Founders and doers with an idea at zero",
+        "es": "Founders y gente de acción con una idea en cero"
+      },
+      "description": {
+        "en": "One focused hour to untangle your idea, pressure-test it and decide what happens next.",
+        "es": "Una hora enfocada para ordenar tu idea, ponerla a prueba y decidir qué sigue."
+      },
+      "includes": {
+        "en": [
+          "Short questionnaire before the call",
+          "60-minute Google Meet",
+          "Your next three moves, in writing"
+        ],
+        "es": [
+          "Cuestionario corto antes de la llamada",
+          "60 minutos por Google Meet",
+          "Tus próximos tres pasos, por escrito"
+        ]
+      },
+      "recurrenteUrl": ""
+    },
+    {
+      "id": "pitch-deck",
+      "anchor": "",
+      "featured": false,
+      "name": {
+        "en": "Pitch deck & delivery",
+        "es": "Pitch deck y presentación"
+      },
+      "duration": {
+        "en": "90 min",
+        "es": "90 min"
+      },
+      "price": 250,
+      "for": {
+        "en": "Founders getting ready to pitch investors, juries or partners",
+        "es": "Founders que se preparan para presentar a inversionistas, jurados o socios"
+      },
+      "description": {
+        "en": "I review your deck before we meet, then we fix the story and practice how you say it.",
+        "es": "Reviso tu deck antes de la llamada y en la sesión arreglamos la historia y practicamos cómo la contás."
+      },
+      "includes": {
+        "en": [
+          "Deck review before the call",
+          "90-minute Google Meet",
+          "Story, slides and delivery feedback"
+        ],
+        "es": [
+          "Revisión del deck antes de la llamada",
+          "90 minutos por Google Meet",
+          "Feedback de historia, slides y presentación"
+        ]
+      },
+      "recurrenteUrl": ""
+    },
+    {
+      "id": "zero-to-one",
+      "anchor": "",
+      "featured": false,
+      "name": {
+        "en": "0→1 Sprint",
+        "es": "0→1 Sprint"
+      },
+      "duration": {
+        "en": "4 sessions · 4–6 weeks",
+        "es": "4 sesiones · 4–6 semanas"
+      },
+      "price": 750,
+      "for": {
+        "en": "People ready to go from idea to first customers",
+        "es": "Personas listas para pasar de la idea a sus primeros clientes"
+      },
+      "description": {
+        "en": "Four sessions to validate the idea, shape the offer, build the pitch and launch a first version.",
+        "es": "Cuatro sesiones para validar la idea, armar la oferta, construir el pitch y lanzar una primera versión."
+      },
+      "includes": {
+        "en": [
+          "4 × 60-minute sessions",
+          "Homework between sessions",
+          "WhatsApp check-ins during the sprint"
+        ],
+        "es": [
+          "4 sesiones de 60 minutos",
+          "Tareas entre sesiones",
+          "Seguimiento por WhatsApp durante el sprint"
+        ]
+      },
+      "recurrenteUrl": ""
+    },
+    {
+      "id": "solo-travel",
+      "anchor": "solo-travel",
+      "featured": false,
+      "name": {
+        "en": "Solo travel strategy",
+        "es": "Estrategia para viajar sola"
+      },
+      "duration": {
+        "en": "60 min",
+        "es": "60 min"
+      },
+      "price": 120,
+      "for": {
+        "en": "Women planning their first big trip alone",
+        "es": "Mujeres que planean su primer gran viaje solas"
+      },
+      "description": {
+        "en": "Route, budget, safety and the mindset to make it a trip that changes you. From someone who has done 60+ countries.",
+        "es": "Ruta, presupuesto, seguridad y la mentalidad para que sea un viaje que te cambie. De alguien que ya recorrió 60+ países."
+      },
+      "includes": {
+        "en": [
+          "60-minute Google Meet",
+          "Route and budget review",
+          "My personal checklist for traveling alone"
+        ],
+        "es": [
+          "60 minutos por Google Meet",
+          "Revisión de ruta y presupuesto",
+          "Mi checklist personal para viajar sola"
+        ]
+      },
+      "recurrenteUrl": ""
+    }
+  ],
+  "who": {
+    "title": {
+      "en": "This is for you if…",
+      "es": "Esto es para ti si…"
+    },
+    "items": {
+      "en": [
+        "You've had an idea for months and keep \"waiting for the right moment\".",
+        "You're about to pitch and your deck doesn't sound like you.",
+        "You want to leave a job (or a country) to build something, and need a little push.",
+        "You're planning to travel alone and want to do it right."
+      ],
+      "es": [
+        "Tienes una idea hace meses y sigues \"esperando el momento\".",
+        "Estás por presentar y tu deck no suena a ti.",
+        "Quieres dejar un trabajo (o un país) para construir algo y necesitas un empujoncito.",
+        "Vas a viajar sola y quieres hacerlo bien."
+      ]
+    }
+  },
+  "faq": [
+    {
+      "q": {
+        "en": "Where do we meet?",
+        "es": "¿Dónde nos vemos?"
+      },
+      "a": {
+        "en": "Online, on Google Meet. The link arrives with your booking confirmation.",
+        "es": "Online, por Google Meet. El link llega con la confirmación de tu reserva."
+      }
+    },
+    {
+      "q": {
+        "en": "English or Spanish?",
+        "es": "¿Inglés o español?"
+      },
+      "a": {
+        "en": "Whichever you prefer. Spanglish is also welcome.",
+        "es": "El que prefieras. El Spanglish también es bienvenido."
+      }
+    },
+    {
+      "q": {
+        "en": "How do I pay?",
+        "es": "¿Cómo pago?"
+      },
+      "a": {
+        "en": "In USD, the full amount when you book, by card through Recurrente.",
+        "es": "En USD, el total al reservar, con tarjeta a través de Recurrente."
+      }
+    },
+    {
+      "q": {
+        "en": "Can I cancel or reschedule?",
+        "es": "¿Puedo cancelar o reprogramar?"
+      },
+      "a": {
+        "en": "Yes, up to 24 hours before the session. After that, sessions can't be refunded.",
+        "es": "Sí, hasta 24 horas antes de la sesión. Después de eso no hay reembolsos."
+      }
+    }
+  ],
+  "testimonials": []
+}

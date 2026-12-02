@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadMagnet from '../components/LeadMagnet.astro';
+import Arrow from '../components/Arrow.astro';
+import ui from '../content/ui.json';
+import { t, formatDate, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base lang={lang} title={L('Journal', 'Blog')}>
+  <PageHero kicker={L('Journal · one post a month', 'Blog · un post al mes')} title={L('Journal.', 'Blog.')} text={L('Notes on business, entrepreneurship and everything I learned by leaving home at 18.', 'Notas sobre negocios, emprendimiento y todo lo que aprendí al irme de casa a los 18.')} dark={false} />
+  <section class="paper" data-nav="light" style="padding-bottom: clamp(80px, 10vw, 150px)">
+    <div class="wrap">
+      <ul class="list">
+        {posts.map((p, i) => (
+          <li class="rv"><a href={`/journal/${p.id}`} data-cursor={t(ui.common.read, lang)}>
+            <span class="mono n">{String(posts.length - i).padStart(2, '0')}</span>
+            <span class="mono d">{formatDate(p.data.date, lang)}</span>
+            <span class="tt">{p.data.title}</span>
+            <span class="ex">{p.data.excerpt}</span>
+            <span class="go"><Arrow /></span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <LeadMagnet lang={lang} />
+</Base>
+<style>
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .list a { display: grid; grid-template-columns: 50px 130px 1fr 44px; grid-template-areas: 'n d t g' 'n d e g'; gap: 6px 22px; padding: 30px 0; border-bottom: 1px solid var(--g2); align-items: start; transition: background-color .4s, color .4s, padding .4s var(--ease-out); }
+  .list a:hover { background: var(--black); color: var(--paper); padding-left: 18px; padding-right: 18px; }
+  .n { grid-area: n; opacity: .45; } .d { grid-area: d; opacity: .6; }
+  .tt { grid-area: t; font-size: clamp(26px, 3vw, 46px); line-height: .95; font-weight: 800; text-transform: uppercase; font-variation-settings: 'wdth' 76; letter-spacing: -.01em; }
+  .ex { grid-area: e; opacity: .65; max-width: 70ch; margin-top: 8px; }
+  .go { grid-area: g; width: 44px; height: 44px; border: 1px solid currentColor; display: grid; place-items: center; }
+  .go :global(svg) { width: 16px; }
+  @media (max-width: 760px) { .list a { grid-template-columns: 1fr 44px; grid-template-areas: 'd g' 't t' 'e e'; } .n { display: none; } }
+</style>

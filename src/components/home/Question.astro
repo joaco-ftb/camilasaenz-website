@@ -1,0 +1,45 @@
+---
+import home from '../../content/home.json';
+import { t, path, type Lang } from '../../lib/i18n';
+import Btn from '../Btn.astro';
+const { lang } = Astro.props as { lang: Lang };
+const q = home.question;
+---
+<section class="q dark sec" data-nav="dark" data-question>
+  <div class="wrap">
+    <span class="kicker rv">{t(q.kicker, lang)}</span>
+    <h2 class="qt rv" style="--d:.08s">{t(q.title, lang)}</h2>
+    <div class="opts rv" style="--d:.16s" role="radiogroup" aria-label={t(q.title, lang)}>
+      {q.options.map((o, i) => (
+        <button class="opt" role="radio" aria-checked="false" data-answer={t(o.answer, lang)}>
+          <span class="mono">0{i + 1}</span><b>{t(o.label, lang)}</b>
+        </button>
+      ))}
+    </div>
+    <div class="ans" aria-live="polite">
+      <p class="ans-t it"></p>
+      <div class="ans-cta"><Btn href={path('/pick-my-brain', lang)} variant="light">{t(q.cta, lang)}</Btn></div>
+    </div>
+  </div>
+</section>
+<style>
+  .qt { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(38px, 6.2vw, 104px); line-height: 1; letter-spacing: -.02em; margin: 26px 0 clamp(40px, 5vw, 70px); max-width: 17ch; }
+  .opts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.2); }
+  .opt { text-align: left; padding: 22px 18px 26px 0; border-bottom: 1px solid rgba(255,255,255,.2); display: grid; gap: 14px; position: relative; transition: color .3s; color: rgba(245,243,239,.55); }
+  .opt + .opt { padding-left: 18px; border-left: 1px solid rgba(255,255,255,.2); }
+  .opt b { font-size: clamp(22px, 2.4vw, 36px); font-weight: 700; font-variation-settings: 'wdth' 80; text-transform: uppercase; line-height: 1; }
+  .opt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--paper); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
+  .opt + .opt::after { left: 18px; }
+  .opt:hover, .opt[aria-checked='true'] { color: var(--paper); }
+  .opt[aria-checked='true']::after { transform: scaleX(1); }
+  .opt[aria-checked='true'] .mono { color: var(--red); }
+  .ans { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; margin-top: 44px; min-height: 120px; }
+  .ans-t { font-size: clamp(24px, 2.8vw, 42px); line-height: 1.15; margin: 0; max-width: 30ch; }
+  .ans-cta { opacity: 0; transform: translateY(12px); transition: opacity .6s, transform .6s var(--ease-out); pointer-events: none; }
+  .ans.show .ans-cta { opacity: 1; transform: none; pointer-events: auto; }
+  @media (max-width: 760px) {
+    .opts { grid-template-columns: 1fr 1fr; }
+    .opts .opt:nth-child(3) { padding-left: 0; border-left: 0; } .opts .opt:nth-child(3)::after { left: 0; }
+    .ans { grid-template-columns: 1fr; }
+  }
+</style>

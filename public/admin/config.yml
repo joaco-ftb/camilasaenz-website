@@ -1,0 +1,2443 @@
+# Generado por tools/gen-cms-config.mjs — no editar a mano
+backend:
+  name: "github"
+  repo: "TU-USUARIO-DE-GITHUB/camilasaenz-website"
+  branch: "main"
+media_folder: "public/uploads"
+public_folder: "/uploads"
+locale: "es"
+collections:
+  -
+    name: "journal"
+    label: "Blog (Journal)"
+    label_singular: "Post"
+    folder: "src/content/journal"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    sortable_fields:
+      - "date"
+      - "title"
+    fields:
+      -
+        name: "title"
+        label: "Título"
+        widget: "string"
+      -
+        name: "date"
+        label: "Fecha"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        time_format: false
+        date_format: "YYYY-MM-DD"
+      -
+        name: "lang"
+        label: "Idioma del post"
+        widget: "select"
+        options:
+          - "en"
+          - "es"
+        default: "en"
+      -
+        name: "excerpt"
+        label: "Resumen corto"
+        widget: "text"
+        required: false
+      -
+        name: "draft"
+        label: "Borrador (no publicar)"
+        widget: "boolean"
+        default: false
+        required: false
+      -
+        name: "body"
+        label: "Texto"
+        widget: "markdown"
+  -
+    name: "pages"
+    label: "Páginas y ajustes"
+    delete: false
+    files:
+      -
+        name: "packages"
+        label: "Sesiones y precios (Pick my brain)"
+        file: "src/content/packages.json"
+        format: "json"
+        fields:
+          -
+            name: "currency"
+            label: "Currency"
+            widget: "string"
+            required: false
+          -
+            name: "intro"
+            label: "Intro"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+          -
+            name: "steps"
+            label: "Steps"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "question"
+            label: "Question"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "text"
+              -
+                name: "es"
+                label: "Español"
+                widget: "text"
+          -
+            name: "items"
+            label: "Items"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "id"
+                label: "ID (sin espacios, no cambiar)"
+                widget: "string"
+                required: false
+              -
+                name: "anchor"
+                label: "Ancla (opcional)"
+                widget: "string"
+                required: false
+              -
+                name: "featured"
+                label: "Destacada"
+                widget: "boolean"
+                required: false
+              -
+                name: "name"
+                label: "Name"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "duration"
+                label: "Duration"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "price"
+                label: "Precio (USD)"
+                widget: "number"
+                value_type: "int"
+              -
+                name: "for"
+                label: "For"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "description"
+                label: "Description"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "includes"
+                label: "Includes"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "list"
+                    field:
+                      name: "item"
+                      label: "Item"
+                      widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "list"
+                    field:
+                      name: "item"
+                      label: "Item"
+                      widget: "text"
+              -
+                name: "recurrenteUrl"
+                label: "Link de pago de Recurrente"
+                widget: "string"
+                required: false
+          -
+            name: "who"
+            label: "Who"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "items"
+                label: "Items"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "list"
+                    field:
+                      name: "item"
+                      label: "Item"
+                      widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "list"
+                    field:
+                      name: "item"
+                      label: "Item"
+                      widget: "text"
+          -
+            name: "faq"
+            label: "Faq"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "q"
+                label: "Q"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "a"
+                label: "A"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "testimonials"
+            label: "Testimonials"
+            widget: "list"
+            required: false
+            fields:
+              -
+                name: "quote"
+                label: "Quote"
+                widget: "object"
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+              -
+                name: "name"
+                label: "Name"
+                widget: "string"
+              -
+                name: "role"
+                label: "Role"
+                widget: "string"
+      -
+        name: "speaking"
+        label: "Charlas (Speaking)"
+        file: "src/content/speaking.json"
+        format: "json"
+        fields:
+          -
+            name: "intro"
+            label: "Intro"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+          -
+            name: "languages"
+            label: "Languages"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "talks"
+            label: "Talks"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "title"
+                label: "Title"
+                widget: "string"
+                required: false
+              -
+                name: "event"
+                label: "Event"
+                widget: "string"
+                required: false
+              -
+                name: "year"
+                label: "Year"
+                widget: "string"
+                required: false
+              -
+                name: "provider"
+                label: "Provider"
+                widget: "string"
+                required: false
+              -
+                name: "id"
+                label: "ID (sin espacios, no cambiar)"
+                widget: "string"
+                required: false
+              -
+                name: "url"
+                label: "Url"
+                widget: "string"
+                required: false
+              -
+                name: "poster"
+                label: "Poster"
+                widget: "string"
+                required: false
+              -
+                name: "previewStart"
+                label: "Preview Start"
+                widget: "number"
+                value_type: "int"
+          -
+            name: "topicsTitle"
+            label: "Topics Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "topics"
+            label: "Topics"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+          -
+            name: "formatsTitle"
+            label: "Formats Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "formats"
+            label: "Formats"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "name"
+                label: "Name"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "detail"
+                label: "Detail"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "stagesTitle"
+            label: "Stages Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "stages"
+            label: "Stages"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "name"
+                label: "Name"
+                widget: "string"
+                required: false
+              -
+                name: "place"
+                label: "Place"
+                widget: "string"
+                required: false
+          -
+            name: "kit"
+            label: "Kit"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "button"
+                label: "Button"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "form"
+            label: "Form"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "button"
+                label: "Button"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "success"
+                label: "Success"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+      -
+        name: "home"
+        label: "Página de inicio"
+        file: "src/content/home.json"
+        format: "json"
+        fields:
+          -
+            name: "heroKicker"
+            label: "Hero Kicker"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "heroLine"
+            label: "Hero Line"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "rotating"
+            label: "Rotating"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "list"
+                field:
+                  name: "item"
+                  label: "Item"
+                  widget: "text"
+              -
+                name: "es"
+                label: "Español"
+                widget: "list"
+                field:
+                  name: "item"
+                  label: "Item"
+                  widget: "text"
+          -
+            name: "rotatingPrefix"
+            label: "Rotating Prefix"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "ctaPrimary"
+            label: "Cta Primary"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "ctaSecondary"
+            label: "Cta Secondary"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "statement"
+            label: "Statement"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "text"
+              -
+                name: "es"
+                label: "Español"
+                widget: "text"
+          -
+            name: "stats"
+            label: "Stats"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "value"
+                label: "Value"
+                widget: "string"
+                required: false
+              -
+                name: "label"
+                label: "Label"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "marqueeTitle"
+            label: "Marquee Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "marquee"
+            label: "Marquee"
+            widget: "list"
+            field:
+              name: "item"
+              label: "Item"
+              widget: "string"
+          -
+            name: "waysKicker"
+            label: "Ways Kicker"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "waysTitle"
+            label: "Ways Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "ways"
+            label: "Ways"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+              -
+                name: "cta"
+                label: "Cta"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "href"
+                label: "Href"
+                widget: "string"
+                required: false
+              -
+                name: "video"
+                label: "Video"
+                widget: "string"
+                required: false
+              -
+                name: "poster"
+                label: "Poster"
+                widget: "string"
+                required: false
+          -
+            name: "question"
+            label: "Question"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "options"
+                label: "Options"
+                widget: "list"
+                collapsed: true
+                fields:
+                  -
+                    name: "label"
+                    label: "Label"
+                    widget: "object"
+                    collapsed: false
+                    fields:
+                      -
+                        name: "en"
+                        label: "English"
+                        widget: "string"
+                      -
+                        name: "es"
+                        label: "Español"
+                        widget: "string"
+                  -
+                    name: "answer"
+                    label: "Answer"
+                    widget: "object"
+                    collapsed: false
+                    fields:
+                      -
+                        name: "en"
+                        label: "English"
+                        widget: "string"
+                      -
+                        name: "es"
+                        label: "Español"
+                        widget: "string"
+              -
+                name: "cta"
+                label: "Cta"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "watchKicker"
+            label: "Watch Kicker"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "watchTitle"
+            label: "Watch Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "podcastKicker"
+            label: "Podcast Kicker"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "journalKicker"
+            label: "Journal Kicker"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "journalTitle"
+            label: "Journal Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "photoKicker"
+            label: "Photo Kicker"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "photoTitle"
+            label: "Photo Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "photoText"
+            label: "Photo Text"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "text"
+              -
+                name: "es"
+                label: "Español"
+                widget: "text"
+          -
+            name: "photoCta"
+            label: "Photo Cta"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "lead"
+            label: "Lead"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+              -
+                name: "placeholder"
+                label: "Placeholder"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "button"
+                label: "Button"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "success"
+                label: "Success"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "download"
+                label: "Download"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "privacy"
+                label: "Privacy"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+      -
+        name: "media"
+        label: "Podcast y prensa"
+        file: "src/content/media.json"
+        format: "json"
+        fields:
+          -
+            name: "outliers"
+            label: "Outliers"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+              -
+                name: "channelId"
+                label: "Channel Id"
+                widget: "string"
+                required: false
+              -
+                name: "channelUrl"
+                label: "Channel Url"
+                widget: "string"
+                required: false
+              -
+                name: "cta"
+                label: "Cta"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "fallbackEpisodes"
+                label: "Fallback Episodes"
+                widget: "list"
+                collapsed: true
+                fields:
+                  -
+                    name: "id"
+                    label: "ID (sin espacios, no cambiar)"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "title"
+                    label: "Title"
+                    widget: "string"
+                    required: false
+          -
+            name: "guest"
+            label: "Guest"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "playlist"
+                label: "Playlist"
+                widget: "string"
+                required: false
+              -
+                name: "playlistId"
+                label: "Playlist Id"
+                widget: "string"
+                required: false
+              -
+                name: "episodes"
+                label: "Episodes"
+                widget: "list"
+                collapsed: true
+                fields:
+                  -
+                    name: "show"
+                    label: "Show"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "title"
+                    label: "Title"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "lang"
+                    label: "Lang"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "url"
+                    label: "Url"
+                    widget: "string"
+                    required: false
+          -
+            name: "videos"
+            label: "Videos"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "items"
+                label: "Items"
+                widget: "list"
+                collapsed: true
+                fields:
+                  -
+                    name: "title"
+                    label: "Title"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "outlet"
+                    label: "Outlet"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "id"
+                    label: "ID (sin espacios, no cambiar)"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "poster"
+                    label: "Poster"
+                    widget: "string"
+                    required: false
+          -
+            name: "press"
+            label: "Press"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "items"
+                label: "Items"
+                widget: "list"
+                collapsed: true
+                fields:
+                  -
+                    name: "outlet"
+                    label: "Outlet"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "title"
+                    label: "Title"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "lang"
+                    label: "Lang"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "url"
+                    label: "Url"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "featured"
+                    label: "Destacada"
+                    widget: "boolean"
+                    required: false
+                  -
+                    name: "image"
+                    label: "Image"
+                    widget: "string"
+                    required: false
+          -
+            name: "jump"
+            label: "Jump"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "hosted"
+                label: "Hosted"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "guest"
+                label: "Guest"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "press"
+                label: "Press"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+      -
+        name: "about"
+        label: "Sobre mí"
+        file: "src/content/about.json"
+        format: "json"
+        fields:
+          -
+            name: "intro"
+            label: "Intro"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+          -
+            name: "story"
+            label: "Story"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "list"
+                field:
+                  name: "item"
+                  label: "Item"
+                  widget: "text"
+              -
+                name: "es"
+                label: "Español"
+                widget: "list"
+                field:
+                  name: "item"
+                  label: "Item"
+                  widget: "text"
+          -
+            name: "timelineTitle"
+            label: "Timeline Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "timeline"
+            label: "Timeline"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "year"
+                label: "Year"
+                widget: "string"
+                required: false
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+          -
+            name: "factsTitle"
+            label: "Facts Title"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "facts"
+            label: "Facts"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "label"
+                label: "Label"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "value"
+                label: "Value"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "phd"
+            label: "Phd"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "kicker"
+                label: "Kicker"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "title"
+                label: "Title"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "text"
+                label: "Text"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+              -
+                name: "papers"
+                label: "Papers"
+                widget: "list"
+                collapsed: true
+                fields:
+                  -
+                    name: "title"
+                    label: "Title"
+                    widget: "text"
+                    required: false
+                  -
+                    name: "journal"
+                    label: "Journal"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "year"
+                    label: "Year"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "authors"
+                    label: "Authors"
+                    widget: "string"
+                    required: false
+                  -
+                    name: "url"
+                    label: "Url"
+                    widget: "string"
+                    required: false
+      -
+        name: "settings"
+        label: "Ajustes generales (correo, redes, links)"
+        file: "src/content/settings.json"
+        format: "json"
+        fields:
+          -
+            name: "name"
+            label: "Name"
+            widget: "string"
+            required: false
+          -
+            name: "siteUrl"
+            label: "Site Url"
+            widget: "string"
+            required: false
+          -
+            name: "email"
+            label: "Email"
+            widget: "string"
+            required: false
+          -
+            name: "whatsapp"
+            label: "Whatsapp"
+            widget: "string"
+            required: false
+          -
+            name: "whatsappDisplay"
+            label: "Whatsapp Display"
+            widget: "string"
+            required: false
+          -
+            name: "instagram"
+            label: "Instagram"
+            widget: "string"
+            required: false
+          -
+            name: "instagramPhotos"
+            label: "Instagram Photos"
+            widget: "string"
+            required: false
+          -
+            name: "linkedin"
+            label: "Linkedin"
+            widget: "string"
+            required: false
+          -
+            name: "formEndpoint"
+            label: "Servicio de formularios (URL)"
+            widget: "string"
+            required: false
+          -
+            name: "newsletterEndpoint"
+            label: "Servicio de newsletter (URL)"
+            widget: "string"
+            required: false
+          -
+            name: "speakerKitPdf"
+            label: "Speaker Kit Pdf"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "leadMagnetPdf"
+            label: "Lead Magnet Pdf"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "string"
+              -
+                name: "es"
+                label: "Español"
+                widget: "string"
+          -
+            name: "seoDescription"
+            label: "Seo Description"
+            widget: "object"
+            collapsed: false
+            fields:
+              -
+                name: "en"
+                label: "English"
+                widget: "text"
+              -
+                name: "es"
+                label: "Español"
+                widget: "text"
+          -
+            name: "companies"
+            label: "Companies"
+            widget: "list"
+            collapsed: true
+            fields:
+              -
+                name: "name"
+                label: "Name"
+                widget: "string"
+                required: false
+              -
+                name: "logo"
+                label: "Logo"
+                widget: "string"
+                required: false
+              -
+                name: "url"
+                label: "Url"
+                widget: "string"
+                required: false
+          -
+            name: "availability"
+            label: "Availability"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "timezone"
+                label: "Timezone"
+                widget: "string"
+                required: false
+              -
+                name: "timezoneLabel"
+                label: "Timezone Label"
+                widget: "string"
+                required: false
+              -
+                name: "weekdays"
+                label: "Weekdays"
+                widget: "list"
+                collapsed: true
+                fields:
+
+              -
+                name: "slots"
+                label: "Slots"
+                widget: "list"
+                field:
+                  name: "item"
+                  label: "Item"
+                  widget: "string"
+              -
+                name: "daysAhead"
+                label: "Days Ahead"
+                widget: "number"
+                value_type: "int"
+              -
+                name: "minNoticeHours"
+                label: "Min Notice Hours"
+                widget: "number"
+                value_type: "int"
+              -
+                name: "blockedDates"
+                label: "Blocked Dates"
+                widget: "list"
+                required: false
+                fields:
+                  -
+                    name: "quote"
+                    label: "Quote"
+                    widget: "object"
+                    fields:
+                      -
+                        name: "en"
+                        label: "English"
+                        widget: "text"
+                      -
+                        name: "es"
+                        label: "Español"
+                        widget: "text"
+                  -
+                    name: "name"
+                    label: "Name"
+                    widget: "string"
+                  -
+                    name: "role"
+                    label: "Role"
+                    widget: "string"
+          -
+            name: "messages"
+            label: "Messages"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "whatsapp"
+                label: "Whatsapp"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "emailSubject"
+                label: "Email Subject"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "emailBody"
+                label: "Email Body"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "text"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "text"
+      -
+        name: "ui"
+        label: "Textos del menú y botones"
+        file: "src/content/ui.json"
+        format: "json"
+        fields:
+          -
+            name: "nav"
+            label: "Nav"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "consulting"
+                label: "Consulting"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "speaking"
+                label: "Speaking"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "podcast"
+                label: "Podcast"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "journal"
+                label: "Journal"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "about"
+                label: "About"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "cta"
+                label: "Cta"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "menu"
+                label: "Menu"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "close"
+                label: "Close"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "phd"
+                label: "Phd"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "footer"
+            label: "Footer"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "big"
+                label: "Big"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "write"
+                label: "Write"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "follow"
+                label: "Follow"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "companies"
+                label: "Companies"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "rights"
+                label: "Rights"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+          -
+            name: "common"
+            label: "Common"
+            widget: "object"
+            collapsed: true
+            fields:
+              -
+                name: "watch"
+                label: "Watch"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "listen"
+                label: "Listen"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "read"
+                label: "Read"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "readMore"
+                label: "Read More"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "allPosts"
+                label: "All Posts"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "minRead"
+                label: "Min Read"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "back"
+                label: "Back"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "play"
+                label: "Play"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"
+              -
+                name: "skip"
+                label: "Skip"
+                widget: "object"
+                collapsed: false
+                fields:
+                  -
+                    name: "en"
+                    label: "English"
+                    widget: "string"
+                  -
+                    name: "es"
+                    label: "Español"
+                    widget: "string"

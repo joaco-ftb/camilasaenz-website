@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Statement from '../components/home/Statement.astro';
+import Marquee from '../components/home/Marquee.astro';
+import Ways from '../components/home/Ways.astro';
+import Question from '../components/home/Question.astro';
+import Talks from '../components/Talks.astro';
+import ExpandVideo from '../components/home/ExpandVideo.astro';
+import Podcast from '../components/Podcast.astro';
+import Photos from '../components/home/Photos.astro';
+import JournalTeaser from '../components/home/JournalTeaser.astro';
+import LeadMagnet from '../components/LeadMagnet.astro';
+import type { Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+---
+<Base lang={lang}>
+  <Hero lang={lang} />
+  <Statement lang={lang} />
+  <Marquee lang={lang} />
+  <Ways lang={lang} />
+  <Question lang={lang} />
+  <ExpandVideo lang={lang} />
+  <Talks lang={lang} />
+  <Podcast lang={lang} />
+  <Photos lang={lang} />
+  <JournalTeaser lang={lang} />
+  <LeadMagnet lang={lang} />
+</Base>

@@ -1,0 +1,292 @@
+{
+  "intro": {
+    "kicker": {
+      "en": "Keynotes · Workshops · Panels",
+      "es": "Keynotes · Talleres · Paneles"
+    },
+    "title": {
+      "en": "Book me to speak.",
+      "es": "Invítame a hablar."
+    },
+    "text": {
+      "en": "Three TEDx talks and 20+ universities and stages, from Google in Hamburg to AWS in Taipei. I speak about starting before you feel ready, women in leadership and building a life across cultures.",
+      "es": "Tres charlas TEDx y más de 20 universidades y escenarios, de Google en Hamburgo a AWS en Taipéi. Hablo de empezar antes de sentirte lista, de mujeres en liderazgo y de construir una vida entre culturas."
+    }
+  },
+  "languages": {
+    "en": "Talks in English and Spanish. Mandarin on request.",
+    "es": "Charlas en inglés y español. Mandarín a solicitud."
+  },
+  "talks": [
+    {
+      "title": "Be Whoever You Want to Be",
+      "event": "TEDxDominicanIntlSchool",
+      "year": "2022",
+      "provider": "link",
+      "id": "camila_saenz_be_whoever_you_want_to_be",
+      "url": "https://www.ted.com/talks/camila_saenz_be_whoever_you_want_to_be",
+      "poster": "tedx-red",
+      "previewStart": 0
+    },
+    {
+      "title": "The Next Chapter",
+      "event": "TEDxAS Taichung Youth",
+      "year": "",
+      "provider": "youtube",
+      "id": "EQ7cmhzg4HA",
+      "url": "https://www.youtube.com/watch?v=EQ7cmhzg4HA",
+      "poster": "yt-EQ7cmhzg4HA",
+      "previewStart": 45
+    },
+    {
+      "title": "Happiness does not have a recipe. Or does it?",
+      "event": "TEDxDominicanIntlSchool",
+      "year": "2021",
+      "provider": "youtube",
+      "id": "-kSiAai7lzI",
+      "url": "https://www.youtube.com/watch?v=-kSiAai7lzI",
+      "poster": "yt-kSiAai7lzI",
+      "previewStart": 60
+    }
+  ],
+  "topicsTitle": {
+    "en": "Topics",
+    "es": "Temas"
+  },
+  "topics": [
+    {
+      "title": {
+        "en": "Be whoever you want to be",
+        "es": "Sé quien quieras ser"
+      },
+      "text": {
+        "en": "Comparison, fear of failure and choosing who you become. My most-requested talk for students and young professionals.",
+        "es": "La comparación, el miedo a fallar y elegir en quién te convertís. Mi charla más pedida para estudiantes y jóvenes profesionales."
+      }
+    },
+    {
+      "title": {
+        "en": "From zero to one",
+        "es": "De cero a uno"
+      },
+      "text": {
+        "en": "How to start a company before you feel ready. Lessons from TUTEEMI, Outliers and five tiny businesses before them.",
+        "es": "Cómo empezar una empresa antes de sentirte lista. Lecciones de TUTEEMI, Outliers y cinco negocios chiquitos antes de ellas."
+      }
+    },
+    {
+      "title": {
+        "en": "Women who lead",
+        "es": "Mujeres que lideran"
+      },
+      "text": {
+        "en": "Women in business and executive leadership, from my PhD research and from the rooms where I was the only woman.",
+        "es": "Mujeres en los negocios y en el liderazgo ejecutivo, desde mi investigación de PhD y desde los cuartos donde era la única mujer."
+      }
+    },
+    {
+      "title": {
+        "en": "Speak like you mean it",
+        "es": "Habla con intención"
+      },
+      "text": {
+        "en": "Public speaking and personal branding for founders, students and teams. Practical, with exercises.",
+        "es": "Hablar en público y marca personal para founders, estudiantes y equipos. Práctico, con ejercicios."
+      }
+    },
+    {
+      "title": {
+        "en": "The outlier advantage",
+        "es": "La ventaja de ser outlier"
+      },
+      "text": {
+        "en": "Building a career and a company across cultures: Guatemala, Taiwan and back. Why the people who leave and return change everything.",
+        "es": "Construir una carrera y una empresa entre culturas: Guatemala, Taiwán y de regreso. Por qué los que se van y vuelven lo cambian todo."
+      }
+    },
+    {
+      "title": {
+        "en": "Leave to grow",
+        "es": "Irse para crecer"
+      },
+      "text": {
+        "en": "What 60+ countries, many of them solo, taught me about fear, independence and happiness.",
+        "es": "Lo que 60+ países, muchos de ellos sola, me enseñaron sobre el miedo, la independencia y la felicidad."
+      }
+    }
+  ],
+  "formatsTitle": {
+    "en": "Formats",
+    "es": "Formatos"
+  },
+  "formats": [
+    {
+      "name": {
+        "en": "Keynote",
+        "es": "Keynote"
+      },
+      "detail": {
+        "en": "20–60 min",
+        "es": "20–60 min"
+      }
+    },
+    {
+      "name": {
+        "en": "Workshop",
+        "es": "Taller"
+      },
+      "detail": {
+        "en": "90 min – half day",
+        "es": "90 min – medio día"
+      }
+    },
+    {
+      "name": {
+        "en": "Panel / fireside chat",
+        "es": "Panel / conversatorio"
+      },
+      "detail": {
+        "en": "30–60 min",
+        "es": "30–60 min"
+      }
+    },
+    {
+      "name": {
+        "en": "Moderator / MC",
+        "es": "Moderadora / MC"
+      },
+      "detail": {
+        "en": "Events & conferences",
+        "es": "Eventos y conferencias"
+      }
+    },
+    {
+      "name": {
+        "en": "Virtual talk",
+        "es": "Charla virtual"
+      },
+      "detail": {
+        "en": "Anywhere",
+        "es": "Desde cualquier lugar"
+      }
+    }
+  ],
+  "stagesTitle": {
+    "en": "Where I've spoken",
+    "es": "Dónde he hablado"
+  },
+  "stages": [
+    {
+      "name": "Google",
+      "place": "Hamburg, Germany"
+    },
+    {
+      "name": "AWS · Amazon",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "AWS × SoGal · Empowering Women's Future",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "TEDxDominicanIntlSchool",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "TEDxAS Taichung Youth",
+      "place": "Taichung, Taiwan"
+    },
+    {
+      "name": "Universidad Francisco Marroquín",
+      "place": "Guatemala"
+    },
+    {
+      "name": "Hamburg School of Business Administration",
+      "place": "Hamburg, Germany"
+    },
+    {
+      "name": "2hearts community",
+      "place": "Hamburg, Germany"
+    },
+    {
+      "name": "Taiwan Startup Stadium · 台灣新創競技場",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "Womany · 女人迷",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "JG University",
+      "place": "India"
+    },
+    {
+      "name": "ICFAI Business School",
+      "place": "Mumbai, India"
+    },
+    {
+      "name": "Ming Chuan University · 銘傳大學",
+      "place": "Taiwan"
+    },
+    {
+      "name": "National Chengchi University · 國立政治大學",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "National Ilan University · 國立宜蘭大學",
+      "place": "Yilan, Taiwan"
+    },
+    {
+      "name": "Tamkang University · 淡江大學",
+      "place": "New Taipei, Taiwan"
+    },
+    {
+      "name": "National Taipei University of Education · 國立臺北教育大學",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "AppWorks Demo Day",
+      "place": "Taipei, Taiwan"
+    },
+    {
+      "name": "Hult Prize at MCU",
+      "place": "Taiwan"
+    },
+    {
+      "name": "Dragon's Chamber",
+      "place": "Taipei, Taiwan"
+    }
+  ],
+  "kit": {
+    "title": {
+      "en": "Speaker kit",
+      "es": "Speaker kit"
+    },
+    "text": {
+      "en": "Bios, headshots, topics and technical rider in one PDF. For organizers and press.",
+      "es": "Bios, fotos, temas y rider técnico en un solo PDF. Para organizadores y prensa."
+    },
+    "button": {
+      "en": "Download speaker kit",
+      "es": "Descargar speaker kit"
+    }
+  },
+  "form": {
+    "title": {
+      "en": "Request a quote",
+      "es": "Pide una cotización"
+    },
+    "text": {
+      "en": "Tell me about your event. I reply within 3 business days.",
+      "es": "Cuéntame de tu evento. Respondo en máximo 3 días hábiles."
+    },
+    "button": {
+      "en": "Send request",
+      "es": "Enviar solicitud"
+    },
+    "success": {
+      "en": "Thank you! I'll get back to you soon.",
+      "es": "¡Gracias! Te respondo pronto."
+    }
+  }
+}

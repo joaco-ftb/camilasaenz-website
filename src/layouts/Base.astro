@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import VideoModal from '../components/VideoModal.astro';
+import settings from '../content/settings.json';
+import ui from '../content/ui.json';
+import { t, alternate, type Lang } from '../lib/i18n';
+
+import { siteUrl as getSiteUrl } from '../lib/site';
+import { personSchema, websiteSchema } from '../lib/schema';
+
+interface Props { lang: Lang; title?: string; description?: string; image?: string; navTheme?: 'dark' | 'light'; schema?: object[]; noindex?: boolean; }
+const { lang, title, description, image = '/og.jpg', navTheme = 'dark', schema = [], noindex = false } = Astro.props;
+const fullTitle = title ? `${title} — Camila Sáenz` : (lang === 'es' ? 'Camila Sáenz — Fundadora, inversionista, speaker' : 'Camila Sáenz — Founder, investor, speaker');
+const desc = description || t(settings.seoDescription, lang);
+// URL pública: SITE_URL, el dominio de Vercel o settings.siteUrl (ver src/lib/site.ts)
+const siteUrl = getSiteUrl();
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const enUrl = new URL(alternate(Astro.url.pathname, 'en'), siteUrl).href;
+const esUrl = new URL(alternate(Astro.url.pathname, 'es'), siteUrl).href;
+const graph = [personSchema(), websiteSchema(), ...schema];
+---
+<!doctype html>
+<html lang={lang} class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="es" href={esUrl} />
+  <link rel="alternate" hreflang="x-default" href={enUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Camila Sáenz" />
+  <meta property="og:locale" content={lang === 'es' ? 'es_GT' : 'en_US'} />
+  <meta property="og:image" content={new URL(image, siteUrl).href} />
+  <meta property="og:image:secure_url" content={new URL(image, siteUrl).href} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Camila Sáenz — Founder, investor, speaker" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={new URL(image, siteUrl).href} />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script is:inline>
+    document.documentElement.classList.remove('no-js');
+    // Idioma automático: si el navegador está en español y la persona no eligió idioma, mostrar /es
+    (function () {
+      try {
+        var p = location.pathname, saved = localStorage.getItem('cs-lang');
+        var isEs = /^\/es(\/|$)/.test(p);
+        if (!saved && !isEs && !/^\/(admin|book)/.test(p) && (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase().indexOf('es') === 0) {
+          location.replace('/es' + (p === '/' ? '/' : p) + location.search + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="sitemap" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+</head>
+<body data-nav-default={navTheme}>
+  <a class="skip" href="#main">{t(ui.common.skip, lang)}</a>
+  <Nav lang={lang} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} />
+  <VideoModal />
+  <div class="cursor" aria-hidden="true"><div class="c-dot"><b></b></div></div>
+  <script>import '../scripts/site.ts';</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "name": "Camila Sáenz",
+  "siteUrl": "https://camilasaenz.com",
+  "email": "hola@camilasaenz.com",
+  "whatsapp": "+886966038010",
+  "whatsappDisplay": "+886 966 038 010",
+  "instagram": "https://www.instagram.com/camilasaenz_/",
+  "instagramPhotos": "https://www.instagram.com/camilasaenzphotos/",
+  "linkedin": "https://www.linkedin.com/in/camilasaenz/",
+  "formEndpoint": "",
+  "newsletterEndpoint": "",
+  "speakerKitPdf": {
+    "en": "/downloads/camila-saenz-speaker-kit.pdf",
+    "es": "/downloads/camila-saenz-speaker-kit-es.pdf"
+  },
+  "leadMagnetPdf": {
+    "en": "/downloads/0-to-1-starter-kit.pdf",
+    "es": "/downloads/0-a-1-starter-kit.pdf"
+  },
+  "seoDescription": {
+    "en": "Camila Sáenz — entrepreneur, investor, speaker and global community builder. 1:1 business sessions for founders, keynotes and solo travel consulting.",
+    "es": "Camila Sáenz — emprendedora, inversionista, speaker y creadora de comunidades. Sesiones 1:1 para founders, charlas y asesoría para viajar sola."
+  },
+  "companies": [
+    {
+      "name": "TUTEEMI",
+      "logo": "/logos/tuteemi.png",
+      "url": "https://www.tuteemi.com/"
+    },
+    {
+      "name": "Outliers",
+      "logo": "/logos/outliers.png",
+      "url": "https://www.outliersgt.com/"
+    }
+  ],
+  "availability": {
+    "timezone": "America/Guatemala",
+    "timezoneLabel": "Guatemala (GMT-6)",
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "slots": [
+      "09:00",
+      "10:30",
+      "14:00",
+      "15:30",
+      "17:00"
+    ],
+    "daysAhead": 28,
+    "minNoticeHours": 24,
+    "blockedDates": []
+  },
+  "messages": {
+    "whatsapp": {
+      "en": "Hi Camila! I found you on camilasaenz.com and I'd love to talk about ",
+      "es": "¡Hola Camila! Te encontré en camilasaenz.com y me gustaría hablar sobre "
+    },
+    "emailSubject": {
+      "en": "Hi Camila! (from camilasaenz.com)",
+      "es": "¡Hola Camila! (desde camilasaenz.com)"
+    },
+    "emailBody": {
+      "en": "Hi Camila,\n\nI found you on camilasaenz.com and I'd love to talk about...\n\nName:\nCompany / project:\n",
+      "es": "Hola Camila,\n\nTe encontré en camilasaenz.com y me gustaría hablar sobre...\n\nNombre:\nEmpresa / proyecto:\n"
+    }
+  }
+}

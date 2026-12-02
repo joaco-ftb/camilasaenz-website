@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Talks from '../components/Talks.astro';
+import Btn from '../components/Btn.astro';
+import sp from '../content/speaking.json';
+import settings from '../content/settings.json';
+import { t, type Lang } from '../lib/i18n';
+import { img } from '../lib/img';
+import { waLink, mailLink } from '../lib/contact';
+import { talksSchema } from '../lib/schema';
+const { lang } = Astro.props as { lang: Lang };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+const gallery = ['tedx-red', 'stage-selfie', 'stage-talk', 'tuteemiplus-stage', 'radio-taiwan', 'dragons-chamber'];
+---
+<Base lang={lang} title={L('Speaking', 'Charlas')} description={t(sp.intro.text, lang)} schema={talksSchema()}>
+  <PageHero kicker={t(sp.intro.kicker, lang)} title={t(sp.intro.title, lang)} text={t(sp.intro.text, lang)} image="tedx-red" alt="Camila Sáenz at TEDxDominicanIntlSchool">
+    <div class="hero-btns">
+      <Btn href="#quote" variant="light">{t(sp.form.title, lang)}</Btn>
+      <Btn href={t(settings.speakerKitPdf, lang)} variant="ghost" attrs={{ download: '' }}>{t(sp.kit.button, lang)}</Btn>
+    </div>
+  </PageHero>
+
+  <Talks lang={lang} />
+
+  <section class="topics dark sec" data-nav="dark">
+    <div class="wrap">
+      <div class="head-row"><h2 class="d-xl rv">{t(sp.topicsTitle, lang)}</h2><span class="mono rv">{t(sp.languages, lang)}</span></div>
+      <ol class="tl">
+        {sp.topics.map((tp, i) => (
+          <li class="rv" style={`--d:${(i % 2) * 0.06}s`}>
+            <span class="n">0{i + 1}</span>
+            <h3>{t(tp.title, lang)}</h3>
+            <p>{t(tp.text, lang)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="gal paper" data-nav="light">
+    <div class="g-grid">
+      {gallery.map((g, i) => (
+        <figure class:list={['g', `g${i}`, 'rv-clip bw-hover']} style={`--d:${(i % 3) * 0.08}s`}>
+          <Image src={img(g)} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 50vw, 33vw" class="bw cover" />
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="formats paper sec" data-nav="light">
+    <div class="wrap two">
+      <div>
+        <h2 class="d-l rv">{t(sp.formatsTitle, lang)}</h2>
+        <ul class="fl">
+          {sp.formats.map((f) => <li class="rv"><b>{t(f.name, lang)}</b><span class="mono">{t(f.detail, lang)}</span></li>)}
+        </ul>
+        <div class="kit rv">
+          <span class="kicker">{t(sp.kit.title, lang)}</span>
+          <p>{t(sp.kit.text, lang)}</p>
+          <Btn href={t(settings.speakerKitPdf, lang)} attrs={{ download: '' }}>{t(sp.kit.button, lang)}</Btn>
+        </div>
+      </div>
+      <div>
+        <h2 class="d-l rv">{t(sp.stagesTitle, lang)}</h2>
+        <ul class="stages">
+          {sp.stages.map((s) => <li class="rv"><span>{s.name}</span><span class="mono">{s.place}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote dark sec" id="quote" data-nav="dark">
+    <div class="wrap two">
+      <div>
+        <span class="kicker rv">{L('Bookings', 'Reservas')}</span>
+        <h2 class="d-xl rv" style="margin-top:18px">{t(sp.form.title, lang)}</h2>
+        <p class="lead rv" style="margin-top:22px; opacity:.8">{t(sp.form.text, lang)}</p>
+        <p class="quick rv mono">{L('In a hurry?', '¿Con prisa?')} <a class="link-u" href={waLink(lang, L("Hi Camila! I'd like to invite you to speak at my event. Event: ", '¡Hola Camila! Me gustaría invitarte a hablar en mi evento. Evento: '))} target="_blank" rel="noopener">WhatsApp</a> · <a class="link-u" href={mailLink(lang, L('Speaking invitation', 'Invitación a dar una charla'), L('Hi Camila,\n\nEvent:\nDate:\nCity / virtual:\nAudience:\n', 'Hola Camila,\n\nEvento:\nFecha:\nCiudad / virtual:\nAudiencia:\n'))}>Email</a></p>
+      </div>
+      <div>
+        <form class="qf" data-quote data-endpoint={settings.formEndpoint} data-email={settings.email}>
+          <input type="hidden" name="subject" value="Speaking request — camilasaenz.com" />
+          <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+          <div class="field"><label for="q-name">{L('Your name', 'Tu nombre')} *</label><input id="q-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="q-org">{L('Organization', 'Organización')}</label><input id="q-org" name="organization" autocomplete="organization" /></div>
+          <div class="field"><label for="q-event">{L('Event', 'Evento')}</label><input id="q-event" name="event" /></div>
+          <div class="field"><label for="q-date">{L('Date', 'Fecha')}</label><input id="q-date" name="date" type="date" /></div>
+          <div class="field"><label for="q-city">{L('City / country or virtual', 'Ciudad / país o virtual')}</label><input id="q-city" name="location" /></div>
+          <div class="field"><label for="q-format">{L('Format', 'Formato')}</label><select id="q-format" name="format"><option value="">—</option>{sp.formats.map((f) => <option>{t(f.name, lang)}</option>)}</select></div>
+          <div class="field"><label for="q-topic">{L('Topic', 'Tema')}</label><select id="q-topic" name="topic"><option value="">—</option>{sp.topics.map((f) => <option>{t(f.title, lang)}</option>)}<option>{L('Something else', 'Otro')}</option></select></div>
+          <div class="field"><label for="q-size">{L('Audience size', 'Tamaño de la audiencia')}</label><select id="q-size" name="audience"><option value="">—</option><option>&lt; 50</option><option>50–200</option><option>200–500</option><option>500+</option></select></div>
+          <div class="field"><label for="q-lang">{L('Language', 'Idioma')}</label><select id="q-lang" name="language"><option>English</option><option>Español</option><option>中文</option></select></div>
+          <div class="field"><label for="q-budget">{L('Budget (USD)', 'Presupuesto (USD)')}</label><select id="q-budget" name="budget"><option value="">—</option><option>&lt; 500</option><option>500–1,500</option><option>1,500–3,000</option><option>3,000+</option><option>{L('Not sure yet', 'Aún no sé')}</option></select></div>
+          <div class="field full"><label for="q-msg">{L('Tell me about your audience', 'Cuéntame de tu audiencia')}</label><textarea id="q-msg" name="message" rows="4"></textarea></div>
+          <div class="full"><Btn type="submit" variant="light">{t(sp.form.button, lang)}</Btn></div>
+        </form>
+        <p class="ok" hidden>{t(sp.form.success, lang)}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(255,255,255,.2); }
+  .tl li { padding: 30px 30px 36px 0; border-bottom: 1px solid rgba(255,255,255,.2); display: grid; grid-template-columns: 56px 1fr; gap: 6px 0; }
+  .tl li:nth-child(even) { padding-left: 30px; border-left: 1px solid rgba(255,255,255,.2); }
+  .tl .n { font-family: var(--mono); font-size: 12px; color: var(--red); padding-top: 8px; grid-row: span 2; }
+  .tl h3 { margin: 0; font-size: clamp(28px, 3vw, 46px); line-height: .92; font-weight: 800; text-transform: uppercase; font-variation-settings: 'wdth' 76; }
+  .tl p { margin: 10px 0 0; color: rgba(245,243,239,.65); max-width: 44ch; }
+  .g-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 26vw; gap: 4px; }
+  .g { margin: 0; overflow: hidden; }
+  .g0 { grid-row: span 2; } .g3 { grid-column: span 2; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 110px); align-items: start; }
+  .fl { list-style: none; margin: 30px 0 50px; padding: 0; border-top: 1px solid var(--ink); }
+  .fl li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--g2); align-items: baseline; }
+  .fl b { font-size: 22px; font-weight: 700; font-variation-settings: 'wdth' 85; }
+  .fl .mono { opacity: .6; }
+  .kit { background: var(--g1); padding: 28px; display: grid; gap: 14px; justify-items: start; }
+  .kit p { margin: 0; color: var(--g4); }
+  .stages { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .stages li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--g2); font-size: 16px; }
+  .stages .mono { opacity: .55; font-size: 10.5px; text-align: right; white-space: nowrap; }
+  .qf { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; }
+  .qf .full { grid-column: 1 / -1; }
+  .hp { position: absolute; left: -9999px; }
+  .quick { margin-top: 26px; opacity: .75; font-size: 12px; }
+  .ok { font-size: 26px; font-family: var(--serif); font-style: italic; }
+  @media (max-width: 860px) {
+    .tl, .two, .qf { grid-template-columns: 1fr; }
+    .tl li:nth-child(even) { padding-left: 0; border-left: 0; }
+    .g-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 46vw; } .g3 { grid-column: span 2; }
+  }
+</style>

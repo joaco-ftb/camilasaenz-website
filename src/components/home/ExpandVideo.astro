@@ -1,0 +1,28 @@
+---
+import type { Lang } from '../../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const quote = lang === 'es' ? '“Puedes ser quien quieras ser.”' : '“You can be whoever you want to be.”';
+---
+<section class="xv dark" data-nav="dark" data-expand>
+  <div class="xv-pin">
+    <div class="xv-media">
+      <video muted loop playsinline preload="none" poster="/media/clip-tedx.jpg" data-autoplay><source src="/media/clip-tedx.mp4" type="video/mp4" /></video>
+      <div class="xv-shade"></div>
+    </div>
+    <div class="xv-txt wrap">
+      <p class="it">{quote}</p>
+      <span class="mono">TEDxDominicanIntlSchool · Taipei</span>
+    </div>
+  </div>
+</section>
+<style>
+  .xv { height: 190vh; }
+  .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+  .xv-media { position: absolute; inset: 0; clip-path: inset(var(--iy, 18%) var(--ix, 22%) round var(--r, 6px)); will-change: clip-path; }
+  .xv-media video { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--s, 1.15)); }
+  .xv-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(10,10,10,.15), rgba(10,10,10,.65)); }
+  .xv-txt { position: relative; z-index: 2; text-align: center; display: grid; gap: 18px; justify-items: center; opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 30px)); }
+  .xv-txt .it { font-size: clamp(36px, 6.4vw, 110px); line-height: 1; margin: 0; max-width: 14ch; }
+  .xv-txt .mono { opacity: .7; }
+  @media (prefers-reduced-motion: reduce) { .xv { height: auto; } .xv-pin { position: relative; height: 80vh; } .xv-media { clip-path: none; } .xv-txt { opacity: 1; transform: none; } }
+</style>

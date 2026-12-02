@@ -1,0 +1,38 @@
+---
+import home from '../content/home.json';
+import settings from '../content/settings.json';
+import { t, type Lang } from '../lib/i18n';
+import Btn from './Btn.astro';
+const { lang } = Astro.props as { lang: Lang };
+const l = home.lead;
+---
+<section class="lm dark sec-s" data-nav="dark">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker rv">{t(l.kicker, lang)}</span>
+      <h2 class="d-l rv" style="--d:.06s; margin-top:18px">{t(l.title, lang)}</h2>
+    </div>
+    <div class="right rv" style="--d:.12s">
+      <p class="body-l">{t(l.text, lang)}</p>
+      <form class="form" data-newsletter data-endpoint={settings.newsletterEndpoint} data-pdf={t(settings.leadMagnetPdf, lang)}>
+        <div class="field"><label for="lm-email">Email</label><input id="lm-email" name="email" type="email" required placeholder={t(l.placeholder, lang)} autocomplete="email" /></div>
+        <input type="hidden" name="source" value="0-to-1-starter-kit" />
+        <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+        <Btn type="submit" variant="light">{t(l.button, lang)}</Btn>
+      </form>
+      <p class="ok" hidden>{t(l.success, lang)} <a class="link-u" href={t(settings.leadMagnetPdf, lang)} download>{t(l.download, lang)}</a></p>
+      <small class="mono note">{t(l.privacy, lang)}</small>
+    </div>
+  </div>
+</section>
+<style>
+  .lm { border-top: 1px solid rgba(255,255,255,.12); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: end; }
+  .right { display: grid; gap: 22px; }
+  .right .body-l { margin: 0; color: rgba(245,243,239,.75); max-width: 44ch; }
+  .form { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; }
+  .hp { position: absolute; left: -9999px; }
+  .ok { font-size: 18px; margin: 0; }
+  .note { opacity: .45; font-size: 10.5px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr; } }
+</style>

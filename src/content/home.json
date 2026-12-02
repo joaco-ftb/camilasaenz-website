@@ -1,0 +1,293 @@
+{
+  "heroKicker": {
+    "en": "Founder · Investor · Speaker · Community builder",
+    "es": "Fundadora · Inversionista · Speaker · Creadora de comunidad"
+  },
+  "heroLine": {
+    "en": "I turn ideas into impact and connect people across borders.",
+    "es": "Convierto ideas en impacto y conecto personas entre países."
+  },
+  "rotating": {
+    "en": [
+      "founder",
+      "investor",
+      "speaker",
+      "author",
+      "photographer",
+      "outlier"
+    ],
+    "es": [
+      "fundadora",
+      "inversionista",
+      "speaker",
+      "autora",
+      "fotógrafa",
+      "outlier"
+    ]
+  },
+  "rotatingPrefix": {
+    "en": "Currently a",
+    "es": "Hoy soy"
+  },
+  "ctaPrimary": {
+    "en": "Pick my brain",
+    "es": "Pick my brain"
+  },
+  "ctaSecondary": {
+    "en": "Book me to speak",
+    "es": "Invítame a hablar"
+  },
+  "statement": {
+    "en": "Guatemalan by birth, built in Taiwan, back home with two companies, a PhD in Business and *a habit of saying yes before I feel ready.* Now I help other people do the same.",
+    "es": "Guatemalteca de nacimiento, hecha en Taiwán, de vuelta en casa con dos empresas, un PhD en Business y *la costumbre de decir que sí antes de sentirme lista.* Hoy ayudo a otros a hacer lo mismo."
+  },
+  "stats": [
+    {
+      "value": "3",
+      "label": {
+        "en": "TEDx talks",
+        "es": "Charlas TEDx"
+      }
+    },
+    {
+      "value": "20+",
+      "label": {
+        "en": "Universities & stages",
+        "es": "Universidades y escenarios"
+      }
+    },
+    {
+      "value": "900+",
+      "label": {
+        "en": "People connected through Outliers' events",
+        "es": "Personas conectadas en los eventos de Outliers"
+      }
+    },
+    {
+      "value": "200+",
+      "label": {
+        "en": "Educators from 50+ countries at TUTEEMI",
+        "es": "Educadores de 50+ países en TUTEEMI"
+      }
+    },
+    {
+      "value": "12+",
+      "label": {
+        "en": "Years living abroad, across 4 continents",
+        "es": "Años viviendo fuera, en 4 continentes"
+      }
+    },
+    {
+      "value": "60+",
+      "label": {
+        "en": "Countries traveled",
+        "es": "Países recorridos"
+      }
+    }
+  ],
+  "marqueeTitle": {
+    "en": "On stage at",
+    "es": "He hablado en"
+  },
+  "marquee": [
+    "TEDx",
+    "Google",
+    "AWS",
+    "Hult Prize",
+    "UFM",
+    "AppWorks",
+    "500 Global",
+    "Taiwan Startup Stadium",
+    "Womany",
+    "Radio Taiwan International",
+    "Tamkang University",
+    "ICFAI Business School"
+  ],
+  "waysKicker": {
+    "en": "Work with me",
+    "es": "Trabajemos juntos"
+  },
+  "waysTitle": {
+    "en": "Three ways I can help",
+    "es": "Tres formas en que te puedo ayudar"
+  },
+  "ways": [
+    {
+      "title": {
+        "en": "Pick my brain",
+        "es": "Pick my brain"
+      },
+      "text": {
+        "en": "For founders with an idea that won't leave them alone. One focused hour to untangle it, pressure-test it and leave with your next three moves.",
+        "es": "Para founders con una idea que no los deja en paz. Una hora enfocada para ordenarla, ponerla a prueba y salir con tus próximos tres pasos."
+      },
+      "cta": {
+        "en": "Book a session",
+        "es": "Reserva una sesión"
+      },
+      "href": "/pick-my-brain",
+      "video": "/media/clip-consult.mp4",
+      "poster": "/media/clip-consult.jpg"
+    },
+    {
+      "title": {
+        "en": "Speaking",
+        "es": "Charlas"
+      },
+      "text": {
+        "en": "Keynotes and workshops on starting from zero, women in leadership, public speaking and building a life across cultures. In English and Spanish.",
+        "es": "Keynotes y talleres sobre empezar de cero, mujeres en liderazgo, hablar en público y construir una vida entre culturas. En inglés y español."
+      },
+      "cta": {
+        "en": "See topics",
+        "es": "Ver temas"
+      },
+      "href": "/speaking",
+      "video": "/media/clip-crowd.mp4",
+      "poster": "/media/clip-crowd.jpg"
+    },
+    {
+      "title": {
+        "en": "Solo travel consulting",
+        "es": "Asesoría para viajar sola"
+      },
+      "text": {
+        "en": "For women planning their first big trip alone. Route, budget, safety and how to come back a different person (in a good way).",
+        "es": "Para mujeres que planean su primer gran viaje solas. Ruta, presupuesto, seguridad y cómo regresar siendo otra persona (en el buen sentido)."
+      },
+      "cta": {
+        "en": "Plan my trip",
+        "es": "Planear mi viaje"
+      },
+      "href": "/pick-my-brain#solo-travel",
+      "video": "/media/clip-travel.mp4",
+      "poster": "/media/clip-travel.jpg"
+    }
+  ],
+  "question": {
+    "kicker": {
+      "en": "Be honest",
+      "es": "Seamos honestos"
+    },
+    "title": {
+      "en": "How long have you had this idea in your head… and done nothing about it?",
+      "es": "¿Hace cuánto tienes esta idea en la cabeza… y no has hecho nada al respecto?"
+    },
+    "options": [
+      {
+        "label": {
+          "en": "A few weeks",
+          "es": "Unas semanas"
+        },
+        "answer": {
+          "en": "Good timing. Let's get it out of your head before it gets too comfortable in there.",
+          "es": "Buen momento. Saquémosla de tu cabeza antes de que se acomode demasiado ahí."
+        }
+      },
+      {
+        "label": {
+          "en": "Months",
+          "es": "Meses"
+        },
+        "answer": {
+          "en": "The danger zone: long enough to doubt it, not long enough to forget it. One hour can change that.",
+          "es": "La zona de peligro: suficiente para dudar, no suficiente para olvidarla. Una hora puede cambiar eso."
+        }
+      },
+      {
+        "label": {
+          "en": "Over a year",
+          "es": "Más de un año"
+        },
+        "answer": {
+          "en": "Your idea has been patient. It deserves a plan. Let's build the first version together.",
+          "es": "Tu idea ha sido paciente. Se merece un plan. Armemos juntos la primera versión."
+        }
+      },
+      {
+        "label": {
+          "en": "I've lost count",
+          "es": "Ya perdí la cuenta"
+        },
+        "answer": {
+          "en": "Then today is the day. Seriously.",
+          "es": "Entonces hoy es el día. En serio."
+        }
+      }
+    ],
+    "cta": {
+      "en": "Pick my brain",
+      "es": "Pick my brain"
+    }
+  },
+  "watchKicker": {
+    "en": "Watch",
+    "es": "Mira"
+  },
+  "watchTitle": {
+    "en": "Three TEDx talks",
+    "es": "Tres charlas TEDx"
+  },
+  "podcastKicker": {
+    "en": "Listen",
+    "es": "Escucha"
+  },
+  "journalKicker": {
+    "en": "Journal",
+    "es": "Blog"
+  },
+  "journalTitle": {
+    "en": "Notes on business, starting and leaving home",
+    "es": "Notas sobre negocios, empezar y salir de casa"
+  },
+  "photoKicker": {
+    "en": "Through my lens",
+    "es": "A través de mi lente"
+  },
+  "photoTitle": {
+    "en": "60+ countries, one camera",
+    "es": "60+ países, una cámara"
+  },
+  "photoText": {
+    "en": "Before startups, I was a photojournalist in Kenya, Nepal and Thailand. My photobook unDifferent sold out.",
+    "es": "Antes de las startups fui fotoperiodista en Kenia, Nepal y Tailandia. Mi fotolibro unDifferent se agotó."
+  },
+  "photoCta": {
+    "en": "More on Instagram",
+    "es": "Más en Instagram"
+  },
+  "lead": {
+    "kicker": {
+      "en": "Free download",
+      "es": "Descarga gratis"
+    },
+    "title": {
+      "en": "The 0→1 Starter Kit",
+      "es": "El 0→1 Starter Kit"
+    },
+    "text": {
+      "en": "The questions I ask founders before we start. Use them to start on your own, or to come to our session ready.",
+      "es": "Las preguntas que les hago a los founders antes de empezar. Úsalas para arrancar por tu cuenta o para llegar con todo listo a nuestra sesión."
+    },
+    "placeholder": {
+      "en": "your@email.com",
+      "es": "tu@correo.com"
+    },
+    "button": {
+      "en": "Send it to me",
+      "es": "Envíamelo"
+    },
+    "success": {
+      "en": "Done! Your kit is ready:",
+      "es": "¡Listo! Tu kit está aquí:"
+    },
+    "download": {
+      "en": "Download the PDF",
+      "es": "Descargar el PDF"
+    },
+    "privacy": {
+      "en": "One email a month, max. Unsubscribe anytime.",
+      "es": "Máximo un correo al mes. Puedes salir cuando quieras."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import home from '../../content/home.json';
+import settings from '../../content/settings.json';
+import { t, type Lang } from '../../lib/i18n';
+import { img } from '../../lib/img';
+import Btn from '../Btn.astro';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+// Fotos de Camila (sus series de fotografía). Para cambiar: reemplazar el archivo en src/assets/img con el mismo nombre.
+const shots = [
+  { n: 'photo-maasai-jump', place: 'Maasai · Kenya', w: 'l' },
+  { n: 'photo-bride', place: es ? 'Boda hindú' : 'Hindu wedding', w: 's' },
+  { n: 'photo-volcano', place: es ? 'Volcán' : 'Volcano', w: 'm' },
+  { n: 'photo-nuns', place: es ? 'Monjas budistas' : 'Buddhist nuns', w: 'l' },
+  { n: 'photo-kenya-boy', place: 'Kenya', w: 'm' },
+  { n: 'photo-sadhu', place: es ? 'Retratos' : 'Portraits', w: 's' },
+  { n: 'photo-giraffes', place: 'Masai Mara · Kenya', w: 'l' },
+  { n: 'photo-laos', place: 'Laos', w: 'sq' },
+  { n: 'photo-nepal', place: 'Nepal', w: 'm' },
+  { n: 'photo-brick', place: es ? 'Fábrica de ladrillos' : 'Brick factory', w: 's' },
+  { n: 'photo-lake', place: es ? 'Paisajes' : 'Landscapes', w: 'l' },
+  { n: 'photo-grinding', place: es ? 'Retratos' : 'Portraits', w: 's' },
+  { n: 'photo-textiles', place: es ? 'Tribu karen' : 'Karen tribe', w: 'm' },
+  { n: 'photo-kenya-kids', place: 'Kenya', w: 'l' },
+  { n: 'photo-behind-lens', place: es ? 'Detrás de la cámara' : 'Behind the lens', w: 'm' },
+];
+---
+<section class="ph paper sec" data-nav="light">
+  <div class="wrap head-row">
+    <div>
+      <span class="kicker rv">{t(home.photoKicker, lang)}</span>
+      <h2 class="d-xl rv" style="--d:.06s; margin-top:18px">{t(home.photoTitle, lang)}</h2>
+    </div>
+    <div class="side rv" style="--d:.12s">
+      <p>{t(home.photoText, lang)}</p>
+      <Btn href={settings.instagramPhotos} variant="ghost" attrs={{ target: '_blank', rel: 'noopener' }}>{t(home.photoCta, lang)}</Btn>
+    </div>
+  </div>
+  <div class="strip" aria-label={t(home.photoTitle, lang)}>
+    <div class="strip-in">
+      {[0, 1].map((copy) => shots.map((s) => (
+        <figure class:list={['shot', s.w]} aria-hidden={copy === 1 ? 'true' : undefined}>
+          <Image src={img(s.n)} alt={copy === 0 ? `${s.place} — photo by Camila Sáenz` : ''} widths={[400, 700, 1000]} sizes="34vw" class="bw cover" loading="lazy" />
+          <figcaption class="mono">{s.place}</figcaption>
+        </figure>
+      )))}
+    </div>
+  </div>
+</section>
+<style>
+  .side { display: grid; gap: 20px; justify-items: start; max-width: 380px; }
+  .side p { margin: 0; color: var(--g4); }
+  .strip { overflow: hidden; }
+  .strip-in { display: flex; gap: 14px; align-items: flex-end; width: max-content; animation: drift 110s linear infinite; }
+  .strip:hover .strip-in { animation-play-state: paused; }
+  @keyframes drift { to { transform: translateX(calc(-50% - 7px)); } }
+  .shot { margin: 0; position: relative; overflow: hidden; flex: none; }
+  .shot.l { width: clamp(280px, 34vw, 560px); aspect-ratio: 3/2; }
+  .shot.m { width: clamp(240px, 26vw, 430px); aspect-ratio: 3/2; }
+  .shot.s { width: clamp(180px, 17vw, 290px); aspect-ratio: 2/3; }
+  .shot.sq { width: clamp(220px, 22vw, 360px); aspect-ratio: 1; }
+  .shot figcaption { position: absolute; left: 12px; bottom: 10px; color: #fff; font-size: 11px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .shot :global(img) { transition: filter .8s var(--ease), transform 1.2s var(--ease-out); }
+  .shot:hover :global(img) { transform: scale(1.04); }
+  @media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } .strip-in { animation: none; } }
+</style>

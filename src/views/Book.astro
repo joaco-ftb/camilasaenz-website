@@ -1,0 +1,75 @@
+---
+// Página a la que Recurrente redirige después del pago: /book?pkg=<id>
+import Base from '../layouts/Base.astro';
+import settings from '../content/settings.json';
+import { path, type Lang } from '../lib/i18n';
+import { mailLink } from '../lib/contact';
+const { lang } = Astro.props as { lang: Lang };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+const strings = {
+  msg: L("Hi Camila! I just paid for {name} on {when}. My name is: ", '¡Hola Camila! Acabo de pagar {name} para el {when}. Mi nombre es: '),
+  calTitle: L('Session with Camila Sáenz', 'Sesión con Camila Sáenz'),
+};
+---
+<Base lang={lang} title={L('Payment received', 'Pago recibido')} navTheme="dark" noindex>
+  <section class="bk dark" data-nav="dark">
+    <div class="wrap">
+      <span class="kicker">{L('Payment received', 'Pago recibido')}</span>
+      <h1 class="d-l">{L("You're booked", 'Ya tienes tu sesión')}<span class="dot"></span></h1>
+      <div class="card" hidden>
+        <span class="mono">{L('Your session', 'Tu sesión')}</span>
+        <b class="name"></b>
+        <span class="when"></span>
+        <span class="mono">Google Meet</span>
+      </div>
+      <p class="lead">{L("I'll send the Google Meet link to your email within 24 hours. One last thing: send me a quick message so I can match your payment with your time.", 'Te mando el link de Google Meet a tu correo en menos de 24 horas. Una última cosa: envíame un mensaje rápido para unir tu pago con tu horario.')}</p>
+      <div class="btns">
+        <a class="btn light wa" href="#" target="_blank" rel="noopener"><span>{L('Confirm on WhatsApp', 'Confirmar por WhatsApp')}</span><i>→</i></a>
+        <a class="btn ghost mail" href={mailLink(lang)}><span>{L('Confirm by email', 'Confirmar por correo')}</span><i>→</i></a>
+        <a class="link-u mono gcal" href="#" target="_blank" rel="noopener" hidden>{L('Add to Google Calendar', 'Agregar a Google Calendar')} ↗</a>
+      </div>
+      <div class="q">
+        <span class="mono">{L('Before we meet', 'Antes de vernos')}</span>
+        <p class="it">{L('How long have you had this idea in your mind and done nothing about it?', '¿Hace cuánto tienes esta idea en la cabeza y no has hecho nada al respecto?')}</p>
+      </div>
+      <p class="mono note"><a class="link-u" href={path('/pick-my-brain', lang)}>{L('Back to sessions', 'Volver a sesiones')}</a></p>
+    </div>
+  </section>
+  <script type="application/json" id="book-page" set:html={JSON.stringify({ strings, whatsapp: settings.whatsapp.replace(/\D/g, ''), email: settings.email })} />
+  <script>
+    const D = JSON.parse(document.getElementById('book-page')!.textContent || '{}');
+    let b: any = null;
+    try { b = JSON.parse(localStorage.getItem('cs-booking') || 'null'); } catch {}
+    const msg = b ? D.strings.msg.replace('{name}', b.name).replace('{when}', b.when) : D.strings.msg.replace(' {name} on {when}', '').replace(' {name} para el {when}', '');
+    (document.querySelector('.wa') as HTMLAnchorElement).href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+    if (b) {
+      (document.querySelector('.card') as HTMLElement).hidden = false;
+      document.querySelector('.card .name')!.textContent = b.name;
+      document.querySelector('.card .when')!.textContent = b.when;
+      const mail = document.querySelector('.mail') as HTMLAnchorElement;
+      mail.href = `mailto:${D.email}?subject=${encodeURIComponent(b.name)}&body=${encodeURIComponent(msg)}`;
+      const start = new Date(b.start); const end = new Date(start.getTime() + 60 * 60e3);
+      const f = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const g = document.querySelector('.gcal') as HTMLAnchorElement;
+      g.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(D.strings.calTitle + ' · ' + b.name)}&dates=${f(start)}/${f(end)}&details=${encodeURIComponent('Google Meet link by email')}`;
+      g.hidden = false;
+    }
+  </script>
+</Base>
+<style>
+  .bk { min-height: 100svh; padding: calc(var(--nav-h) + 70px) 0 80px; }
+  .bk .wrap { display: grid; gap: 26px; justify-items: start; max-width: 900px; margin-left: 0; }
+  .bk h1 { margin-top: 4px; }
+  .card { border: 1px solid var(--paper); padding: 22px 24px; display: grid; gap: 8px; min-width: min(100%, 460px); }
+  .card[hidden] { display: none; }
+  .card b { font-size: 28px; font-variation-settings: 'wdth' 82; text-transform: uppercase; }
+  .card .when { font-size: 19px; }
+  .card .mono { opacity: .55; font-size: 10.5px; }
+  .lead { margin: 0; opacity: .8; max-width: 46ch; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btns i { font-style: normal; }
+  .gcal[hidden] { display: none; }
+  .q { background: rgba(255,255,255,.06); padding: 20px 22px; display: grid; gap: 8px; max-width: 560px; }
+  .q .mono { opacity: .6; font-size: 10.5px; } .q p { margin: 0; font-size: 24px; line-height: 1.2; }
+  .note { opacity: .6; font-size: 11px; }
+</style>

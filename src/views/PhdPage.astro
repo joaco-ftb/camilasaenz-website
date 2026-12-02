@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Phd from '../components/Phd.astro';
+import Btn from '../components/Btn.astro';
+import about from '../content/about.json';
+import { t, path, type Lang } from '../lib/i18n';
+import { papersSchema } from '../lib/schema';
+const { lang } = Astro.props as { lang: Lang };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+---
+<Base lang={lang} title="PhD" description={t(about.phd.text, lang)} schema={papersSchema()}>
+  <PageHero kicker={L('PhD · Research', 'PhD · Investigación')} title={L('Research.', 'Investigación.')} text={t(about.phd.text, lang)} image="graduation" alt={L('Camila at her graduation in Taiwan', 'Camila en su graduación en Taiwán')}>
+    <Btn href="#phd" variant="light">{L('Read the papers', 'Leer los papers')}</Btn>
+  </PageHero>
+  <Phd lang={lang} heading={false} />
+  <section class="cta dark sec-s" data-nav="dark">
+    <div class="wrap row">
+      <p class="it">{L('Want this research on your stage? My talk “Women who lead” is built on it.', '¿Quieres esta investigación en tu evento? Mi charla “Mujeres que lideran” está construida sobre ella.')}</p>
+      <Btn href={path('/speaking', lang) + '#quote'} variant="light">{L('Book me to speak', 'Invítame a hablar')}</Btn>
+    </div>
+  </section>
+</Base>
+<style>
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+  .row .it { font-size: clamp(26px, 3vw, 44px); line-height: 1.12; margin: 0; max-width: 24ch; }
+</style>

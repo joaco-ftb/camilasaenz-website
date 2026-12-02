@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import home from '../../content/home.json';
+import ui from '../../content/ui.json';
+import { t, path, formatDate, type Lang } from '../../lib/i18n';
+import Arrow from '../Arrow.astro';
+const { lang } = Astro.props as { lang: Lang };
+const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<section class="jt stone sec" data-nav="light">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="kicker rv">{t(home.journalKicker, lang)}</span>
+        <h2 class="d-l rv" style="--d:.06s; margin-top:18px; max-width:14ch">{t(home.journalTitle, lang)}</h2>
+      </div>
+      <a class="link-u mono rv" href={path('/journal', lang)}>{t(ui.common.allPosts, lang)} <Arrow /></a>
+    </div>
+    <div class="posts">
+      {posts.map((p, i) => (
+        <a class="post rv" style={`--d:${i * 0.07}s`} href={`/journal/${p.id}`} data-cursor={t(ui.common.read, lang)}>
+          <span class="mono">{formatDate(p.data.date, lang)} · {p.data.lang.toUpperCase()}</span>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.excerpt}</p>
+          <span class="go"><Arrow /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .head-row :global(.link-u) { white-space: nowrap; }
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .post { display: flex; flex-direction: column; gap: 16px; padding: 26px 24px 30px; border-right: 1px solid var(--g2); min-height: 360px; transition: background-color .45s var(--ease), color .45s; position: relative; }
+  .post:first-child { padding-left: 0; } .post:last-child { border-right: 0; }
+  .post .mono { opacity: .6; font-size: 11px; }
+  .post h3 { margin: 0; font-size: clamp(26px, 2.5vw, 38px); line-height: .98; font-weight: 800; text-transform: uppercase; font-variation-settings: 'wdth' 76; letter-spacing: -.01em; }
+  .post p { margin: 0; color: var(--g4); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .go { margin-top: auto; width: 44px; height: 44px; border: 1px solid currentColor; display: grid; place-items: center; transition: transform .5s var(--ease-out); }
+  .go :global(svg) { width: 16px; }
+  .post:hover { background: var(--black); color: var(--paper); padding-left: 24px; }
+  .post:hover p { color: rgba(245,243,239,.7); }
+  .post:hover .go { transform: translateX(6px); }
+  @media (max-width: 860px) { .posts { grid-template-columns: 1fr; } .post { border-right: 0; border-bottom: 1px solid var(--g2); min-height: 0; padding-left: 0; } .post:hover { padding-left: 16px; } }
+</style>

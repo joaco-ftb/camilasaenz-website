@@ -1,0 +1,177 @@
+{
+  "intro": {
+    "kicker": {
+      "en": "About",
+      "es": "Sobre mí"
+    },
+    "title": {
+      "en": "I'm Camila.",
+      "es": "Soy Camila."
+    },
+    "text": {
+      "en": "I'm a founder and researcher building companies and communities across Asia and Latin America, focused on education, leadership and social impact.",
+      "es": "Soy fundadora e investigadora. Construyo empresas y comunidades entre Asia y Latinoamérica, enfocada en educación, liderazgo e impacto social."
+    }
+  },
+  "story": {
+    "en": [
+      "I started my first business at eight, selling lemonade in my neighborhood (my younger brother still says I never paid him). After high school I left Guatemala, took a sabbatical year, lived in China for six months and ended up studying in Taiwan with a scholarship, a suitcase and very little Mandarin.",
+      "I studied Journalism, worked as a photojournalist in Kenya, Nepal and Thailand, and turned 33 countries of photos into a photobook, unDifferent, that sold out. Then I did an MBA, a minor in Global Marketing in London and a PhD in Business Management at National Taipei University of Technology, researching gender equality in executive leadership.",
+      "In 2019 I founded TUTEEMI, an EdTech company that has connected 200+ educators from 50+ countries with learners aged 3 to 75. It went through AppWorks and 500 Global, the biggest accelerators in Asia and the world.",
+      "In 2024 I came home and founded Outliers, a community of globally experienced Guatemalans who returned to build, invest and create change. Today I split my time between scaling TUTEEMI, growing Outliers, publishing research, speaking and helping people turn their ideas into something real.",
+      "I believe the strongest ecosystems are built around people, not just companies."
+    ],
+    "es": [
+      "Empecé mi primer negocio a los ocho años, vendiendo limonada en mi condominio (mi hermano menor todavía dice que nunca le pagué). Al terminar el colegio me fui de Guatemala, tomé un año sabático, viví seis meses en China y terminé estudiando en Taiwán con una beca, una maleta y muy poco mandarín.",
+      "Estudié Periodismo, trabajé como fotoperiodista en Kenia, Nepal y Tailandia, y convertí las fotos de 33 países en un fotolibro, unDifferent, que se agotó. Después hice un MBA, un minor en Global Marketing en Londres y un PhD en Business Management en la National Taipei University of Technology, investigando la equidad de género en el liderazgo ejecutivo.",
+      "En 2019 fundé TUTEEMI, una empresa de EdTech que ha conectado a 200+ educadores de 50+ países con alumnos de 3 a 75 años. Pasó por AppWorks y 500 Global, las aceleradoras más grandes de Asia y del mundo.",
+      "En 2024 regresé a casa y fundé Outliers, una comunidad de guatemaltecos con experiencia global que volvieron para construir, invertir y generar cambio. Hoy reparto mi tiempo entre escalar TUTEEMI, hacer crecer Outliers, publicar investigación, dar charlas y ayudar a otros a convertir sus ideas en algo real.",
+      "Creo que los ecosistemas más fuertes se construyen alrededor de las personas, no solo de las empresas."
+    ]
+  },
+  "timelineTitle": {
+    "en": "The short version",
+    "es": "La versión corta"
+  },
+  "timeline": [
+    {
+      "year": "2013",
+      "text": {
+        "en": "Leaves Guatemala, takes a sabbatical year, lives in China for 6 months and ends up studying in Taiwan",
+        "es": "Sale de Guatemala, toma un año sabático, vive 6 meses en China y termina estudiando en Taiwán"
+      }
+    },
+    {
+      "year": "2016",
+      "text": {
+        "en": "Photojournalist in Kenya and Nepal",
+        "es": "Fotoperiodista en Kenia y Nepal"
+      }
+    },
+    {
+      "year": "2018",
+      "text": {
+        "en": "BA in Journalism & Communication, Ming Chuan University · photobook unDifferent",
+        "es": "Licenciatura en Periodismo y Comunicación, Ming Chuan University · fotolibro unDifferent"
+      }
+    },
+    {
+      "year": "2019",
+      "text": {
+        "en": "MBA · Global Marketing in London · founds TUTEEMI",
+        "es": "MBA · Global Marketing en Londres · funda TUTEEMI"
+      }
+    },
+    {
+      "year": "2020",
+      "text": {
+        "en": "TUTEEMI joins AppWorks, Asia's largest accelerator",
+        "es": "TUTEEMI entra a AppWorks, la aceleradora más grande de Asia"
+      }
+    },
+    {
+      "year": "2021",
+      "text": {
+        "en": "500 Global · first TEDx talk",
+        "es": "500 Global · primera charla TEDx"
+      }
+    },
+    {
+      "year": "2022",
+      "text": {
+        "en": "Second TEDx: Be Whoever You Want to Be",
+        "es": "Segundo TEDx: Be Whoever You Want to Be"
+      }
+    },
+    {
+      "year": "2024",
+      "text": {
+        "en": "Comes home and founds Outliers in Guatemala",
+        "es": "Regresa a casa y funda Outliers en Guatemala"
+      }
+    },
+    {
+      "year": "Now",
+      "text": {
+        "en": "PhD in Business Management · consulting, speaking, building",
+        "es": "PhD en Business Management · consultoría, charlas, construyendo"
+      }
+    }
+  ],
+  "factsTitle": {
+    "en": "Also",
+    "es": "También"
+  },
+  "facts": [
+    {
+      "label": {
+        "en": "Languages",
+        "es": "Idiomas"
+      },
+      "value": {
+        "en": "Spanish · English · Mandarin",
+        "es": "Español · Inglés · Mandarín"
+      }
+    },
+    {
+      "label": {
+        "en": "Mentor",
+        "es": "Mentora"
+      },
+      "value": {
+        "en": "Hult Prize · Bridge for Billions · SoGal",
+        "es": "Hult Prize · Bridge for Billions · SoGal"
+      }
+    },
+    {
+      "label": {
+        "en": "Investor",
+        "es": "Inversionista"
+      },
+      "value": {
+        "en": "Angel investments in education and tech",
+        "es": "Inversiones ángel en educación y tecnología"
+      }
+    },
+    {
+      "label": {
+        "en": "Volunteer",
+        "es": "Voluntaria"
+      },
+      "value": {
+        "en": "All Hands (Philippines) · TECHO · Helps International",
+        "es": "All Hands (Filipinas) · TECHO · Helps International"
+      }
+    }
+  ],
+  "phd": {
+    "kicker": {
+      "en": "PhD",
+      "es": "PhD"
+    },
+    "title": {
+      "en": "Research",
+      "es": "Investigación"
+    },
+    "text": {
+      "en": "PhD in Business Management, National Taipei University of Technology. My research looks at gender equality in leadership and at how diasporas build ecosystems back home.",
+      "es": "PhD en Business Management, National Taipei University of Technology. Mi investigación estudia la equidad de género en el liderazgo y cómo las diásporas construyen ecosistemas en casa."
+    },
+    "papers": [
+      {
+        "title": "Advancing Gender Equality in Executive Leadership: The Role of Cultural Norms and Organizational Practices in Sustainable Development — A Case Study of Taiwan and Guatemala",
+        "journal": "Sustainability (MDPI)",
+        "year": "2025",
+        "authors": "Sáenz, C., Wu, S.-W., Uddaraju, V., Nafei, A., Liu, Y.-L.",
+        "url": "https://www.mdpi.com/2071-1050/17/7/3183"
+      },
+      {
+        "title": "Diaspora contributions: evidence from the Outliers network building in Guatemala",
+        "journal": "Frontiers in Research Metrics and Analytics",
+        "year": "2026",
+        "authors": "Sáenz, C., García, C., Briz, P., Klose, M., Carrascosa, A., Sanchinelli, F., et al.",
+        "url": "https://www.frontiersin.org/journals/research-metrics-and-analytics/articles/10.3389/frma.2026.1852444/full"
+      }
+    ]
+  }
+}

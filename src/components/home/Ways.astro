@@ -1,0 +1,51 @@
+---
+import home from '../../content/home.json';
+import { t, path, type Lang } from '../../lib/i18n';
+import Btn from '../Btn.astro';
+const { lang } = Astro.props as { lang: Lang };
+---
+<section class="ways paper sec" data-nav="light">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="kicker rv">{t(home.waysKicker, lang)}</span>
+        <h2 class="d-xl rv" style="--d:.08s; margin-top:18px">{t(home.waysTitle, lang)}</h2>
+      </div>
+    </div>
+    <div class="stack">
+      {home.ways.map((w, i) => (
+        <article class="card dark" style={`--n:${i}`} data-stack>
+          <div class="card-in">
+            <div class="txt">
+              <span class="num">0{i + 1}</span>
+              <h3 class="d-l">{t(w.title, lang)}</h3>
+              <p class="body-l">{t(w.text, lang)}</p>
+              <Btn href={path(w.href, lang)} variant="light">{t(w.cta, lang)}</Btn>
+            </div>
+            <div class="vid" data-cursor={t(w.title, lang)}>
+              <video muted loop playsinline preload="none" poster={w.poster} data-autoplay><source src={w.video} type="video/mp4" /></video>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .stack { display: grid; gap: clamp(16px, 2vw, 24px); }
+  .card { position: sticky; top: calc(var(--nav-h) + 16px + var(--n) * 22px); border-radius: 4px; overflow: hidden; transform-origin: 50% 0; will-change: transform; }
+  .card-in { display: grid; grid-template-columns: 1fr 1fr; min-height: min(72vh, 620px); }
+  .txt { padding: clamp(28px, 4vw, 60px); display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .num { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; opacity: .55; }
+  .txt h3 { margin-top: auto; }
+  .txt p { max-width: 38ch; color: color-mix(in srgb, var(--paper) 78%, transparent); margin: 0 0 8px; }
+  .vid { position: relative; overflow: hidden; background: #1a1a1a; }
+  .vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.4s var(--ease-out); }
+  .card:hover .vid video { transform: scale(1); }
+  @media (max-width: 860px) {
+    .card { position: relative; top: auto; }
+    .card-in { grid-template-columns: 1fr; min-height: 0; }
+    .vid { aspect-ratio: 16/10; order: -1; }
+    .txt h3 { margin-top: 6px; }
+  }
+</style>

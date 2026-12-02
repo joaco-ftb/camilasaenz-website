@@ -1,0 +1,76 @@
+---
+import settings from '../content/settings.json';
+import ui from '../content/ui.json';
+import { t, path, alternate, type Lang } from '../lib/i18n';
+import Arrow from './Arrow.astro';
+import { waLink, mailLink } from '../lib/contact';
+const { lang } = Astro.props as { lang: Lang };
+const wa = waLink(lang);
+const mail = mailLink(lang);
+const year = new Date().getFullYear();
+const big = t(ui.footer.big, lang).replace(/\.$/, '');
+---
+<footer class="foot dark" data-nav="dark">
+  <div class="wrap">
+    <a class="big" href={mail} data-cursor={t(ui.footer.write, lang)}>
+      <span class="line-mask rv"><span>{big}<span class="dot"></span></span></span>
+    </a>
+    <div class="grid">
+      <div class="col">
+        <span class="mono lbl">{t(ui.footer.write, lang)}</span>
+        <a class="link-u em" href={mail}>{settings.email}</a>
+        <a class="link-u" href={wa} target="_blank" rel="noopener">WhatsApp · {settings.whatsappDisplay}</a>
+      </div>
+      <div class="col">
+        <span class="mono lbl">{t(ui.footer.follow, lang)}</span>
+        <a class="link-u" href={settings.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a class="link-u" href={settings.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="link-u" href={settings.instagramPhotos} target="_blank" rel="noopener">Photography</a>
+      </div>
+      <div class="col">
+        <span class="mono lbl">Site</span>
+        <a class="link-u" href={path('/pick-my-brain', lang)}>{t(ui.nav.consulting, lang)}</a>
+        <a class="link-u" href={path('/speaking', lang)}>{t(ui.nav.speaking, lang)}</a>
+        <a class="link-u" href={path('/podcast', lang)}>{t(ui.nav.podcast, lang)}</a>
+        <a class="link-u" href={path('/journal', lang)}>{t(ui.nav.journal, lang)}</a>
+        <a class="link-u" href={path('/about', lang)}>{t(ui.nav.about, lang)}</a>
+        <a class="link-u" href={path('/phd', lang)}>PhD</a>
+      </div>
+      <div class="col">
+        <span class="mono lbl">{t(ui.footer.companies, lang)}</span>
+        <div class="cos">
+          {settings.companies.map((c) => (
+            <a href={c.url} target="_blank" rel="noopener" aria-label={c.name} class="co"><img src={c.logo} alt={c.name} loading="lazy" /></a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="bottom mono">
+      <span>© {year} Camila Sáenz. {t(ui.footer.rights, lang)}</span>
+      <span class="langs">
+        <a href={alternate(Astro.url.pathname, 'en')} data-lang="en" class:list={{ on: lang === 'en' }}>English</a>
+        <a href={alternate(Astro.url.pathname, 'es')} data-lang="es" class:list={{ on: lang === 'es' }}>Español</a>
+      </span>
+      <a href="#main" class="top">Top <Arrow dir="up" /></a>
+    </div>
+  </div>
+</footer>
+<style>
+  .foot { padding: clamp(90px, 12vw, 170px) 0 28px; overflow: hidden; }
+  .big { display: block; font-weight: 800; text-transform: uppercase; font-size: clamp(54px, 11.6vw, 200px); line-height: .84; letter-spacing: -.02em; font-variation-settings: 'wdth' 68; margin-bottom: clamp(56px, 8vw, 120px); transition: font-variation-settings .9s var(--ease-out); }
+  .big:hover { font-variation-settings: 'wdth' 100; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 40px 32px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 32px; }
+  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 16px; }
+  .lbl { opacity: .45; margin-bottom: 6px; font-size: 11px; }
+  .em { font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; font-variation-settings: 'wdth' 90; }
+  .cos { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .cos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 340px; }
+  .co { display: grid; place-items: center; height: 84px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.16); transition: border-color .3s, background .3s; }
+  .co:hover { border-color: var(--paper); }
+  .co img { width: 100%; height: 100%; max-width: 130px; max-height: 52px; object-fit: contain; filter: grayscale(1) brightness(1.6); }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: clamp(56px, 7vw, 100px); font-size: 11px; opacity: .6; }
+  .langs { display: flex; gap: 16px; } .langs a { opacity: .6; } .langs a.on { opacity: 1; }
+  .top { display: inline-flex; gap: 8px; align-items: center; } .top :global(svg) { width: 12px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .col:first-child { grid-column: auto; } }
+</style>

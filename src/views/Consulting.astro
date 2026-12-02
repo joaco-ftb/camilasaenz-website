@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Btn from '../components/Btn.astro';
+import Arrow from '../components/Arrow.astro';
+import data from '../content/packages.json';
+import settings from '../content/settings.json';
+import { t, path, type Lang } from '../lib/i18n';
+import { mailLink } from '../lib/contact';
+import { abs } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const L = (en: string, es: string) => (lang === 'es' ? es : en);
+const seo = [
+  ...data.items.map((p) => ({
+    '@context': 'https://schema.org', '@type': 'Service', name: t(p.name, lang), description: t(p.description, lang),
+    provider: { '@id': abs('/#camila') }, areaServed: 'Worldwide', serviceType: 'Business consulting and mentorship',
+    offers: { '@type': 'Offer', price: p.price, priceCurrency: 'USD', url: abs(path('/pick-my-brain', lang)) },
+  })),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: data.faq.map((f) => ({ '@type': 'Question', name: t(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: t(f.a, lang) } })) },
+];
+const bookData = {
+  lang,
+  email: settings.email,
+  whatsapp: settings.whatsapp.replace(/\D/g, ''),
+  availability: settings.availability,
+  packages: data.items.map((p) => ({
+    id: p.id, name: t(p.name, lang), duration: t(p.duration, lang), price: p.price,
+    includes: t(p.includes, lang), recurrenteUrl: p.recurrenteUrl,
+  })),
+  strings: {
+    pickDay: L('Pick a day', 'Elige un día'),
+    noDates: L('No dates available right now. Write me and we find a time.', 'No hay fechas disponibles ahora. Escríbeme y buscamos un horario.'),
+    yourTime: L('your time', 'tu hora'),
+    localNote: L('your local time shown below each slot', 'tu hora local aparece debajo de cada horario'),
+    pay: L('Pay ${price} & confirm', 'Pagar ${price} y confirmar'),
+    request: L('Request on WhatsApp', 'Pedir por WhatsApp'),
+    secure: L('Secure card payment by Recurrente · USD', 'Pago seguro con tarjeta vía Recurrente · USD'),
+    soon: L("Online payment opens soon. I'll confirm your time and send you the payment link.", 'El pago en línea se activa pronto. Te confirmo el horario y te mando el link de pago.'),
+    mailSubject: L('Booking request', 'Solicitud de reserva'),
+    loading: L('Opening secure payment…', 'Abriendo pago seguro…'),
+    payError: L('The payment could not open. Please try again or confirm by WhatsApp.', 'No se pudo abrir el pago. Inténtalo otra vez o confirma por WhatsApp.'),
+    msg: L("Hi Camila! I'd like to book {name} ({duration}, ${price} USD) on {when}. My name is: ", '¡Hola Camila! Quiero reservar {name} ({duration}, ${price} USD) el {when}. Mi nombre es: '),
+  },
+};
+---
+<Base lang={lang} title="Pick my brain" description={t(data.intro.text, lang)} schema={seo}>
+  <PageHero kicker={t(data.intro.kicker, lang)} title={t(data.intro.title, lang)} text={t(data.intro.text, lang)} image="armchair" alt="Camila Sáenz">
+    <Btn href="#sessions" variant="light">{L('See sessions', 'Ver sesiones')}</Btn>
+  </PageHero>
+
+  <section class="how paper sec-s" data-nav="light">
+    <div class="wrap">
+      <ol class="steps">
+        {data.steps.map((s, i) => (
+          <li class="rv" style={`--d:${i * 0.07}s`}><span class="mono">0{i + 1}</span><b>{t(s.title, lang)}</b><p>{t(s.text, lang)}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pk paper sec" id="sessions" data-nav="light">
+    <div class="wrap">
+      <div class="head-row"><h2 class="d-l rv">{L('Sessions', 'Sesiones')}</h2><span class="mono rv">{L('Prices in USD · paid in full when booking', 'Precios en USD · pago completo al reservar')}</span></div>
+      <div class="pk-grid">
+        {data.items.map((p, i) => (
+          <article id={p.anchor || undefined} class:list={['pkg rv', { feat: p.featured }]} style={`--d:${i * 0.06}s`}>
+            <div class="pk-top">
+              <span class="mono">0{i + 1} · {t(p.duration, lang)}</span>
+              {p.featured && <span class="mono star">{L('Most booked', 'La más pedida')}</span>}
+            </div>
+            <h3>{t(p.name, lang)}</h3>
+            <p class="for">{t(p.for, lang)}</p>
+            <p class="desc">{t(p.description, lang)}</p>
+            <ul>{(t(p.includes, lang) as string[]).map((x) => <li>{x}</li>)}</ul>
+            <div class="pk-foot">
+              <b class="price"><small>$</small>{p.price}</b>
+              <Btn variant={p.featured ? 'light' : ''} attrs={{ 'data-book': p.id }}>{L('Book', 'Reservar')}</Btn>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="big-q dark sec" data-nav="dark">
+    <div class="wrap">
+      <span class="kicker rv">{L('One question', 'Una pregunta')}</span>
+      <p class="bq it rv" style="--d:.08s">{t(data.question, lang)}</p>
+    </div>
+  </section>
+
+  <section class="who paper sec" data-nav="light">
+    <div class="wrap two">
+      <h2 class="d-l rv">{t(data.who.title, lang)}</h2>
+      <ul class="who-l">
+        {(t(data.who.items, lang) as string[]).map((x, i) => <li class="rv" style={`--d:${i * 0.06}s`}><span class="mono">0{i + 1}</span>{x}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {data.testimonials.length > 0 && (
+    <section class="tst stone sec" data-nav="light">
+      <div class="wrap">
+        {data.testimonials.map((q: any) => <blockquote class="rv"><p class="it">“{t(q.quote, lang)}”</p><cite class="mono">{q.name} · {q.role}</cite></blockquote>)}
+      </div>
+    </section>
+  )}
+
+  <section class="faq stone sec" data-nav="light">
+    <div class="wrap two">
+      <h2 class="d-l rv">FAQ</h2>
+      <div class="qs">
+        {data.faq.map((f) => (
+          <details class="rv"><summary><span>{t(f.q, lang)}</span><i></i></summary><p>{t(f.a, lang)}</p></details>
+        ))}
+        <p class="more">{L('Something else?', '¿Algo más?')} <a class="link-u" href={mailLink(lang)}>{settings.email}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="drawer" id="book" aria-label={L('Book a session', 'Reservar una sesión')}>
+    <div class="dr-in">
+      <div class="dr-head"><span class="kicker">{L('Your session', 'Tu sesión')}</span><button class="dr-x mono" data-close>{L('Close', 'Cerrar')} ✕</button></div>
+      <h3 class="bk-name d-m"></h3>
+      <div class="bk-meta mono"><span class="bk-dur"></span><span class="bk-price"></span></div>
+      <ol class="bk-steps mono"><li class="on">1 · {L('Day & time', 'Día y hora')}</li><li>2 · {L('Confirm & pay', 'Confirmar y pagar')}</li></ol>
+
+      <div class="bk-step" data-step="1">
+        <div class="cal">
+          <div class="cal-top">
+            <button type="button" class="cal-prev" aria-label={L('Previous month', 'Mes anterior')}><Arrow dir="left" /></button>
+            <b class="cal-month"></b>
+            <button type="button" class="cal-next" aria-label={L('Next month', 'Mes siguiente')}><Arrow /></button>
+          </div>
+          <div class="cal-dow mono"></div>
+          <div class="cal-grid"></div>
+        </div>
+        <div class="slots"><span class="mono slots-lbl"></span><div class="slot-list"></div></div>
+        <p class="mono tz">{L('Times in', 'Horarios en')} {settings.availability.timezoneLabel}<span class="tz-local"></span></p>
+        <button type="button" class="btn light full bk-next off"><span>{L('Continue', 'Continuar')}</span><i><Arrow /></i></button>
+      </div>
+
+      <div class="bk-step" data-step="2" hidden>
+        <button type="button" class="mono bk-back"><Arrow dir="left" /> {L('Change time', 'Cambiar horario')}</button>
+        <div class="bk-when"><span class="mono">{L('Your session', 'Tu sesión')}</span><b class="bk-slot"></b><span class="mono">Google Meet</span></div>
+        <ul class="bk-inc"></ul>
+        <div class="bk-q"><span class="mono">{L('Think about this before we meet', 'Piensa en esto antes de vernos')}</span><p class="it">{t(data.question, lang)}</p></div>
+        <label class="agree"><input type="checkbox" id="bk-agree" /> <span>{L('I understand I can cancel or reschedule up to 24 hours before. After that, no refunds.', 'Entiendo que puedo cancelar o reprogramar hasta 24 horas antes. Después de eso no hay reembolsos.')}</span></label>
+        <a class="btn light full bk-pay off" href="#" rel="noopener"><span></span><i><Arrow /></i></a>
+        <p class="mono secure"></p>
+        <div class="alt" hidden><span class="mono">{L('Or confirm by message', 'O confirma por mensaje')}</span><div class="alt-btns"><a class="alt-wa link-u" target="_blank" rel="noopener">WhatsApp</a><a class="alt-mail link-u">Email</a></div></div>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="book-data" set:html={JSON.stringify(bookData)} />
+  <script>import '../scripts/booking.ts';</script>
+</Base>
+
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .steps li { padding: 22px 20px 6px 0; display: grid; gap: 8px; align-content: start; }
+  .steps li + li { padding-left: 20px; border-left: 1px solid var(--g2); }
+  .steps b { font-size: 22px; font-weight: 700; font-variation-settings: 'wdth' 85; text-transform: uppercase; line-height: 1; }
+  .steps p { margin: 0; color: var(--g4); font-size: 15px; }
+  .steps .mono { color: var(--red); }
+  .pk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .pkg { border: 1px solid var(--ink); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 100px; transition: background-color .4s, color .4s; }
+  .pkg.feat { background: var(--black); color: var(--paper); border-color: var(--black); }
+  .pk-top { display: flex; justify-content: space-between; gap: 12px; } .pk-top .mono { opacity: .6; } .pk-top .star { color: var(--red); opacity: 1; }
+  .pkg h3 { margin: 6px 0 0; font-size: clamp(36px, 4vw, 60px); line-height: .9; font-weight: 800; text-transform: uppercase; font-variation-settings: 'wdth' 74; letter-spacing: -.01em; }
+  .for { margin: 0; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.25; }
+  .desc { margin: 0; opacity: .75; }
+  .pkg ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
+  .pkg li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 15px; display: flex; gap: 10px; }
+  .pkg li::before { content: '+'; font-family: var(--mono); opacity: .5; }
+  .pk-foot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .price { font-size: clamp(54px, 5vw, 80px); line-height: .8; font-weight: 800; font-variation-settings: 'wdth' 70; }
+  .price small { font-size: .45em; vertical-align: top; margin-right: 2px; }
+  .bq { font-size: clamp(36px, 5.4vw, 90px); line-height: 1.02; margin: 26px 0 0; max-width: 20ch; }
+  .two { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(30px, 6vw, 100px); align-items: start; }
+  .who-l { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .who-l li { padding: 22px 0; border-bottom: 1px solid var(--g2); display: grid; grid-template-columns: 44px 1fr; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.3; font-variation-settings: 'wdth' 92; }
+  .who-l .mono { color: var(--red); padding-top: 6px; }
+  .qs { border-top: 1px solid var(--ink); }
+  details { border-bottom: 1px solid var(--g2); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 22px 0; font-size: clamp(19px, 1.6vw, 23px); font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary i { width: 14px; height: 14px; position: relative; flex: none; }
+  summary i::before, summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .4s var(--ease-out); }
+  summary i::after { transform: rotate(90deg); }
+  details[open] summary i::after { transform: rotate(0); }
+  details p { margin: 0 0 22px; color: var(--g4); max-width: 56ch; }
+  .more { margin: 26px 0 0; color: var(--g4); }
+  blockquote { margin: 0 0 40px; } blockquote p { font-size: clamp(26px, 3vw, 44px); line-height: 1.15; margin: 0 0 12px; }
+
+  .drawer { border: 0; padding: 0; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(520px, 100vw); background: var(--black); color: var(--paper); }
+  .drawer[open] { animation: slide .6s var(--ease-out); }
+  .drawer::backdrop { background: rgba(10,10,10,.55); backdrop-filter: blur(4px); }
+  @keyframes slide { from { transform: translateX(100%); } }
+  .dr-in { padding: 26px clamp(22px, 4vw, 40px) 32px; display: flex; flex-direction: column; gap: 16px; min-height: 100%; max-height: 100%; overflow-y: auto; }
+  .dr-head { display: flex; justify-content: space-between; align-items: center; }
+  .dr-x { font-size: 11px; opacity: .7; }
+  .bk-steps { display: flex; gap: 18px; list-style: none; padding: 0; margin: 0; font-size: 10.5px; }
+  .bk-steps li { opacity: .35; padding-bottom: 6px; border-bottom: 1px solid transparent; }
+  .bk-steps li.on { opacity: 1; border-bottom-color: var(--red); }
+  .bk-step { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .bk-step[hidden] { display: none; }
+  .cal { border: 1px solid rgba(255,255,255,.16); padding: 14px; }
+  .cal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cal-top b { font-weight: 700; font-size: 16px; }
+  .cal-top button { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); }
+  .cal-top button:disabled { opacity: .25; cursor: default; }
+  .cal-top :global(svg) { width: 13px; }
+  .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-dow { font-size: 10px; opacity: .45; margin-bottom: 4px; }
+  .cal-grid :global(button), .cal-grid :global(span) { aspect-ratio: 1; display: grid; place-items: center; font-size: 14px; border-radius: 50%; }
+  .cal-grid :global(button:disabled) { opacity: .22; cursor: default; }
+  .cal-grid :global(button.ok) { font-weight: 600; position: relative; transition: background-color .25s, color .25s; }
+  .cal-grid :global(button.ok::after) { content: ''; position: absolute; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
+  .cal-grid :global(button.ok:hover) { background: rgba(255,255,255,.12); }
+  .cal-grid :global(button.sel) { background: var(--paper) !important; color: var(--black); }
+  .cal-grid :global(.none) { grid-column: 1 / -1; font-size: 14px; opacity: .7; padding: 20px 0; }
+  .slots { display: grid; gap: 10px; }
+  .slots-lbl { font-size: 10.5px; opacity: .6; }
+  .slot-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .slot-list :global(.sl) { border: 1px solid rgba(255,255,255,.25); padding: 10px 6px; font-size: 15px; font-weight: 600; display: grid; gap: 2px; transition: background-color .25s, color .25s, border-color .25s; }
+  .slot-list :global(.sl small) { font-family: var(--mono); font-size: 9px; font-weight: 400; opacity: .6; }
+  .slot-list :global(.sl:hover) { border-color: var(--paper); }
+  .slot-list :global(.sl.sel) { background: var(--paper); color: var(--black); border-color: var(--paper); }
+  .tz { font-size: 10px; opacity: .5; margin: 0; }
+  .bk-next { margin-top: auto; }
+  .bk-next.off { opacity: .4; }
+  .bk-back { align-self: flex-start; font-size: 11px; opacity: .7; display: inline-flex; gap: 8px; align-items: center; }
+  .bk-back :global(svg) { width: 12px; }
+  .bk-when { border: 1px solid var(--paper); padding: 16px; display: grid; gap: 6px; }
+  .bk-when b { font-size: 20px; line-height: 1.25; }
+  .bk-when .mono { font-size: 10px; opacity: .6; }
+  .alt { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+  .alt[hidden] { display: none; }
+  .alt .mono { font-size: 10px; opacity: .55; }
+  .alt-btns { display: flex; gap: 18px; }
+  .bk-name { margin: 0; }
+  .bk-meta { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); padding: 12px 0; }
+  .bk-inc { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 15px; opacity: .85; }
+  .bk-inc li::before { content: '+ '; font-family: var(--mono); opacity: .5; }
+  .bk-q { background: rgba(255,255,255,.06); padding: 18px; display: grid; gap: 8px; }
+  .bk-q .mono { font-size: 10.5px; opacity: .6; } .bk-q p { margin: 0; font-size: 21px; line-height: 1.25; }
+  .agree { display: flex; gap: 12px; font-size: 14px; line-height: 1.45; opacity: .85; cursor: pointer; margin-top: auto; }
+  .agree input { width: 18px; height: 18px; accent-color: var(--red); flex: none; margin-top: 2px; }
+  .agree:global(.shake) { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .bk-pay.off { opacity: .45; }
+  .bk-pay > span, .bk-next > span { white-space: normal; flex: 1; }
+  .secure { font-size: 10.5px; opacity: .55; margin: 0; text-align: center; line-height: 1.5; text-transform: none; letter-spacing: .04em; }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr 1fr; } .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .pk-grid, .two { grid-template-columns: 1fr; }
+    .drawer { width: 100vw; height: auto; max-height: 92dvh; margin: auto 0 0; }
+    .drawer[open] { animation: up .5s var(--ease-out); }
+    @keyframes up { from { transform: translateY(100%); } }
+  }
+</style>
