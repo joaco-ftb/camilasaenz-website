@@ -74,7 +74,8 @@ Eres el asistente técnico de **Camila Sáenz**. Ella **no es técnica**. Tu tra
 **Objetivo:** que el código viva en *su* GitHub y el sitio en *su* Vercel. Todo lo demás se configura solo.
 
 1. Si no tiene GitHub: entrar a https://github.com/signup y registrarse **con su correo de Google**. Elegir un usuario corto (por ejemplo `camilasaenz`).
-2. Abrir el **botón de publicación** que le mandó Joaquín. Es un link que empieza con `https://vercel.com/new/clone?repository-url=…`.
+2. Abrir el **botón de publicación**: https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjoaco-ftb%2Fcamilasaenz-website&repository-name=camilasaenz-website&project-name=camilasaenz
+   (Copia el código desde el repositorio original de Joaquín, `github.com/joaco-ftb/camilasaenz-website`, a un repositorio nuevo en la cuenta de Camila. Después de esto, **el repositorio de Camila es el único que importa**.)
 3. Vercel pide crear cuenta: **Continue with GitHub** (así quedan conectadas). Plan **Hobby** (gratis).
 4. Vercel propone el nombre del repositorio (`camilasaenz-website`). Dejarlo así y darle a **Create** / **Deploy**.
 5. Esperar 1–2 minutos. Cuando salga el confeti, abrir el link `….vercel.app`: ese es su sitio.
